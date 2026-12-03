@@ -17,6 +17,8 @@
 | [`compose.yaml`](compose.yaml) | DB（PostgreSQL 18）と pgAdmin。初回起動で `database/db` の SQL を流す | Docker 編 [04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/04_Docker_Compose入門.md) |
 | [`compose.app.yaml`](compose.app.yaml) | アプリ（`step3-spring`）を加える。`compose.yaml` に重ねて使う | Docker 編 [06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/06_アプリとDBをComposeで動かす.md) |
 | [`compose.vaadin.yaml`](compose.vaadin.yaml) | アプリを Vaadin 版（`grades-vaadin`）にする。`compose.yaml` に重ねて使う | Docker 編 [05 章 7 節](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/05_Dockerfileとイメージ作成.md) |
+| [`compose.secrets.yaml`](compose.secrets.yaml) | パスワードを Compose の secrets で渡す（単独で使う） | Docker 編 [09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md) |
+| [`stack.yaml`](stack.yaml) | パスワードを Docker Swarm の secrets で渡す | Docker 編 [09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md) |
 | [`.env.example`](.env.example) | パスワードの見本（値は空）。コピーして `.env` を作る | Docker 編 [04 章 6 節](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/04_Docker_Compose入門.md) |
 | [`../architecture/step3-spring/Dockerfile`](../architecture/step3-spring/Dockerfile) | `step3-spring` のイメージの作り方（マルチステージ） | Docker 編 [05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/05_Dockerfileとイメージ作成.md) |
 | [`../frontend/grades-vaadin/Dockerfile`](../frontend/grades-vaadin/Dockerfile) | `grades-vaadin` のイメージの作り方（`-Pproduction`） | Docker 編 [05 章 7 節](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/05_Dockerfileとイメージ作成.md) |
@@ -200,6 +202,44 @@ JDK 25 と IDE がある人向けです。`docker compose up -d db` で DB だ�
 
 確かめること：`curl http://localhost:8080/students/1/transcript` が返る。
 
+### 演習 6：Compose の secrets で渡す（[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）
+
+ほかの演習のコンテナは、先に `down` します（8080 番ポートを使うため）。`secrets/` は Git に載りません。
+
+```bash
+mkdir secrets
+printf '%s' 'あなたのパスワード' > secrets/db_password.txt
+docker compose -p grades-secrets -f compose.secrets.yaml up -d --build
+curl http://localhost:8080/students/1/transcript
+```
+
+確かめること：成績が JSON で返る。`docker inspect grades-secrets-app-1` の `Env` には `DB_PASSWORD_FILE` だけがあり、パスワードの値はない。終わったら `docker compose -p grades-secrets -f compose.secrets.yaml down` で片付ける。
+
+> [!NOTE]
+> 演習 6・7 のコマンドは、macOS・Linux・Git Bash の書き方です。
+
+### 演習 7：Docker Swarm の secrets で渡す（[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）
+
+> [!WARNING]
+> Swarm で公開した 8080 番は、**同じネットワークのほかのパソコンからも接続できます**。信頼できるネットワークで試し、終わったらすぐ片付けてください。
+
+```bash
+docker swarm init
+printf '%s' 'あなたのパスワード' | docker secret create db_password -
+docker build -t grades-app:1.0 ../architecture/step3-spring
+docker stack deploy -c stack.yaml grades
+docker service ls
+curl http://localhost:8080/students/1/transcript
+```
+
+確かめること：`REPLICAS` が `1/1` になり、成績が JSON で返る。片付けは次のとおり（`swarm leave` は、ほかで Swarm を使っていないことを確認してから）。
+
+```bash
+docker stack rm grades
+docker secret rm db_password
+docker swarm leave --force
+```
+
 ## 止める・やり直す
 
 ```mermaid
@@ -237,7 +277,8 @@ flowchart LR
 | `.env に POSTGRES_PASSWORD を設定してください` と出る | `.env` が無い、または値が空。`.env.example` から作って、値を入れる |
 | 5432 番ポートが使用中（`port is already allocated`） | このパソコンに入れた PostgreSQL が動いている。停止するか、`.env` に `DB_PORT=5433` と書いて、`docker compose up -d` をやり直す。psql などは `5433` 番に、IDE のアプリは `SPRING_DATASOURCE_URL` で `localhost:5433` につなぐ |
 | `no such service: app` | `-f compose.yaml -f compose.app.yaml` を付け忘れた（`ps`・`logs`・`down` にも必要） |
-| `環境変数 DB_PASSWORD が設定されていません`（`app` のログ） | 古い `compose.app.yaml` / `compose.vaadin.yaml` を使っている。`DB_PASSWORD: ${POSTGRES_PASSWORD...}` を渡す設定に更新する（アプリは `SPRING_DATASOURCE_PASSWORD` ではなく `DB_PASSWORD` を確認する） |
+| `環境変数 DB_PASSWORD … が設定されていません`（`app` のログ） | 古い `compose.app.yaml` / `compose.vaadin.yaml` を使っている。`DB_PASSWORD: ${POSTGRES_PASSWORD...}` を渡す設定に更新する（アプリは `SPRING_DATASOURCE_PASSWORD` ではなく `DB_PASSWORD` を確認する） |
+| `external secret not found: db_password`（演習 7） | 先に `docker secret create` を実行する |
 | `405 Method Not Allowed` | URL が違う。`/students` ではなく `/students/1/transcript` を使う |
 | PowerShell で、日本語が文字化けする | `curl` ではなく `curl.exe` を使う |
 | 8080 番ポートが使用中 | IDE で動かしたアプリが、まだ動いている。停止する |

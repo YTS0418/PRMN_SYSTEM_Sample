@@ -1,0 +1,45 @@
+# パスワードを Docker Swarm の secrets で渡す stack ファイル
+# 対応する資料：Docker 編 09 章
+# このフォルダで実行する：
+#   docker swarm init
+#   printf '%s' 'あなたのパスワード' | docker secret create db_password -
+#   docker build -t grades-app:1.0 ../architecture/step3-spring     ← stack deploy は build しない
+#   docker stack deploy -c stack.yaml grades
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: grades_db
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql
+      # ホストのファイルを使うので、1 台構成を前提にしている
+      - ../database/db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../database/db/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+
+  app:
+    image: grades-app:1.0
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/grades_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    ports:
+      # Swarm では 127.0.0.1 に限定できない。8080 は、ネットワークの外からも届きうる
+      - "8080:8080"
+    deploy:
+      # depends_on は効かない。DB より先に起動して失敗したら、起動し直す
+      restart_policy:
+        condition: any
+        delay: 5s
+
+secrets:
+  db_password:
+    external: true      # 先に docker secret create で作っておく
+
+volumes:
+  pgdata:
