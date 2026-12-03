@@ -48,6 +48,15 @@ flowchart LR
 | PostgreSQL | `database/`、`architecture/step3-spring/`、`frontend/` | [データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/07_PostgreSQL環境構築.md) |
 | Maven | `database/step2-jdbc/` | `step3-spring` は同梱の `mvnw` を使うので不要。IDE（IntelliJ IDEA など）で開いてもよい |
 
+## テスト
+
+| フォルダ | 実行する場所で | 内容 |
+|---|---|---|
+| `architecture/step3-spring/` | `./mvnw test`（Docker Desktop が必要） | 単体テストと、PostgreSQL を使う結合テスト。[実行方法](architecture/README.md) |
+| `frontend/grades-vaadin/` | `./mvnw test` | 権限のテスト。[実行方法](frontend/README.md) |
+
+push と Pull Request のたびに、GitHub Actions が、この 2 つのテストを実行します（[`.github/workflows/test.yml`](.github/workflows/test.yml)）。解説は、[開発環境・品質編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/00_はじめに.md)にあります。エディタの基本の設定は、[`.editorconfig`](.editorconfig) にまとめています。
+
 ## コードの書き方の決まり
 
 このサンプルは、プロメンのガイドライン（ユースケース記述 → モデリング → コード）に沿って書いています。

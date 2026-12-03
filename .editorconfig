@@ -1,0 +1,28 @@
+# エディタの基本の設定（開発環境・品質編 08 章）。IntelliJ IDEA は、追加の設定なしで読み込む
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{java,sql,py}]
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,json,sh}]
+indent_style = space
+indent_size = 2
+
+# pom.xml は、Spring Initializr の雛形に合わせて、タブ
+[pom.xml]
+indent_style = tab
+
+# Windows のバッチファイルは、改行を CRLF にする
+[*.{cmd,bat}]
+end_of_line = crlf
+
+# Markdown は、行末の空白に意味がある（改行）
+[*.md]
+trim_trailing_whitespace = false
