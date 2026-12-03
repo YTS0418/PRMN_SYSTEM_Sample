@@ -1,0 +1,38 @@
+# push と Pull Request のたびに、テストを実行する（開発環境・品質編 09 章）
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# ワークフローに与える権限は、コードの読み取りだけ
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest          # Docker が入っているので、結合テスト（Testcontainers）も動く
+    strategy:
+      fail-fast: false              # 片方が失敗しても、もう片方は最後まで実行する
+      matrix:
+        project:
+          - architecture/step3-spring
+          - frontend/grades-vaadin
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - name: コードを取得する
+        uses: actions/checkout@v5
+
+      - name: JDK 25 を用意する
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven              # ダウンロードしたライブラリを、次の実行で再利用する
+          cache-dependency-path: ${{ matrix.project }}/pom.xml
+
+      - name: テストを実行する
+        run: ./mvnw -B test        # -B は、対話しないモード（バッチモード）

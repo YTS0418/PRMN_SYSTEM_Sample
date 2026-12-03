@@ -247,6 +247,32 @@ Invoke-RestMethod -Method Put -Uri http://localhost:8080/students/1/enrollments 
 > [!WARNING]
 > このサンプルには**認証・認可がありません**。`/students/1/transcript` の `1` を `2` に変えるだけで、誰でも他人の成績を見られます。学習用のサンプルなので省いてあります。本番のアプリケーションでは、必ず認証・認可を加えてください（[4層編 07 章 8 節](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/07_Spring_Bootで書き直す.md)）。
 
+## step3-spring：テストを実行する
+
+step3-spring には、層ごとのテストがあります。書き方と考え方は、[開発環境・品質編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/00_はじめに.md)にあります。
+
+```bash
+cd step3-spring
+./mvnw test                     # Windows のコマンドプロンプトでは  mvnw.cmd test
+```
+
+> [!IMPORTANT]
+> 結合テストは、Docker の中で PostgreSQL を起動します。**Docker Desktop を起動してから**実行してください。手元の PostgreSQL、`grades_db`、環境変数 `DB_PASSWORD` は使いません。
+
+| テストの場所（`src/test/java/grades/`） | 内容 | Docker | 対応する章 |
+|---|---|---|---|
+| `domain/` | 合格の判定、点数の範囲、平均点、学生のルール | 不要 | [04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/04_単体テストを書く.md)、[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/06_テストケースを選ぶ.md) |
+| `usecase/` | 保存先を、メモリ版や Mockito に差し替えたユースケースのテスト | 不要 | [04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/04_単体テストを書く.md) |
+| `dataaccess/jdbc/` | 本物の PostgreSQL を使う結合テスト | **必要** | [07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/07_テストの種類と結合テスト.md) |
+
+Docker を使わないテストだけを実行するには、次のようにします。
+
+```bash
+./mvnw test -Dtest='*テスト,!*結合テスト'
+```
+
+このリポジトリでは、push と Pull Request のたびに、GitHub Actions がテストを実行します（[`.github/workflows/test.yml`](../.github/workflows/test.yml)、[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/09_CIで自動チェックする.md)）。
+
 ## 層の約束を確認する
 
 <img src="../docs/images/architecture/dia-03-02-interface-before-after.svg" alt="インタフェースなしでは Application が Infrastructure を直接使い、あると、どちらも Domain の Repository インタフェースに向かう" width="500">
