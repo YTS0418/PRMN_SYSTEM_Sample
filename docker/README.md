@@ -5,7 +5,7 @@
 資料：[Docker / Compose 編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/00_はじめに.md)。PostgreSQL と pgAdmin、そしてアプリを、Docker Compose で動かす例です。
 
 > [!WARNING]
-> **動作確認は、Windows（PowerShell）で行いました**（レビューでの確認）。macOS や Linux では、まだ確かめていません。手順や設定が合わないところがあれば、教えてください。
+> **動作確認は、Windows（PowerShell）で行いました**（レビューでの確認）。macOS では、下の演習 1〜4 のコマンドを確かめています（pgAdmin の画面操作と Vaadin 版は除く）。Linux では、まだ確かめていません。手順や設定が合わないところがあれば、教えてください。
 
 > [!NOTE]
 > このフォルダは、**ほかのフォルダのファイルを参照します**（アプリは `architecture/step3-spring/` や `frontend/grades-vaadin/`、初期データの SQL は `database/db/` や `frontend/db/`）。ほかのフォルダは、そのままにして、このフォルダだけを持ち出しても動きません。
@@ -25,6 +25,41 @@
 
 <img src="../docs/images/docker/compose-files.svg" alt="Compose ファイルの重ね方。compose.yaml（db と pgadmin）に、compose.app.yaml か compose.vaadin.yaml のどちらか一方を重ねる。.env が値を渡す" width="560">
 
+## clone して自分の環境で動かす
+
+GitHub にあるこのリポジトリを、自分のパソコンに**clone**（丸ごとコピー）して動かします。必要なのは Git と Docker Desktop です（Git の準備は[Git 編 00 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Git/00_Git導入・初期設定.md)）。
+
+1. Docker Desktop を起動して、**Engine running** になるまで待つ
+2. ターミナルで、作業用のフォルダに移動して clone する
+
+   ```bash
+   git clone https://github.com/YTS0418/PRMN_SYSTEM_Sample.git
+   cd PRMN_SYSTEM_Sample/docker
+   ```
+
+   VSCode で開くなら、`PRMN_SYSTEM_Sample` フォルダを開いて、メニューの「ターミナル」から新しいターミナルを開き、`cd docker` します。
+3. パスワードのファイル `.env` を作り、エディタで開いて、`POSTGRES_PASSWORD` と `PGADMIN_PASSWORD` に値を入れる
+
+   ```bash
+   cp .env.example .env          # Windows の PowerShell では  Copy-Item .env.example .env
+   ```
+4. 起動して、状態を確かめる
+
+   ```bash
+   docker compose up -d
+   docker compose ps             # db の STATUS が healthy になれば成功
+   ```
+
+Windows と macOS で書き方が違うのは、次の点です。
+
+| やること | macOS（ターミナル） | Windows（PowerShell） |
+|---|---|---|
+| ファイルのコピー | `cp .env.example .env` | `Copy-Item .env.example .env` |
+| Web API の呼び出し | `curl` | `curl.exe` |
+| `COMPOSE_FILE` の区切り | `:` | `;` |
+
+終わったら `docker compose down` で片付けます。
+
 ## 準備
 
 | 必要なもの | 備考 |
@@ -38,11 +73,7 @@ JDK と Maven は、**要りません**（ビルドもコンテナの中で行�
 
 ### パスワードを決める
 
-`.env.example` をコピーして `.env` を作り、パスワードを入れます。`.env` は Git に載りません（ルートの `.gitignore`。何を Git に入れて、何を入れないかは、[Docker 編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/07_チーム開発での使い方.md)）。
-
-```bash
-cp .env.example .env          # Windows の PowerShell では  Copy-Item .env.example .env
-```
+`.env.example` をコピーして `.env` を作り、パスワードを入れます（コマンドは[上の手順 3](#clone-して自分の環境で動かす)）。`.env` は Git に載りません（ルートの `.gitignore`。何を Git に入れて、何を入れないかは、[Docker 編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/07_チーム開発での使い方.md)）。
 
 | 変数 | 内容 |
 |---|---|
@@ -77,7 +108,7 @@ pgAdmin でサーバーを登録するとき、Host name/address は **`db`** �
 
 ```bash
 docker compose -f compose.yaml -f compose.app.yaml up -d --build
-docker compose -f compose.yaml -f compose.app.yaml logs -f app    # Started GradesApplication と出れば成功（Ctrl+C で抜ける）
+docker compose -f compose.yaml -f compose.app.yaml logs -f app    # Started 成績管理アプリ と出れば成功（Ctrl+C で抜ける）
 curl http://localhost:8080/students/1/transcript
 ```
 
@@ -100,6 +131,74 @@ docker compose -f compose.yaml -f compose.vaadin.yaml up -d --build
 
 > [!WARNING]
 > **`compose.app.yaml` と `compose.vaadin.yaml` は、一緒に使いません**（同じ 8080 番ポートを使うため）。また、Vaadin 版は、ログイン用の `users` テーブルが要るので、`frontend/db` の SQL を使います。**先にもう一方で起動したことがあるときは、`docker compose down -v` で、データを消してから**切り替えてください（初期データは、初回起動のときだけ入るため）。
+
+## 演習
+
+資料の章を読んだあとに、手を動かして確かめます。すべて `docker/` フォルダで、上の手順で `.env` を作ってから行います。`curl` は、PowerShell では `curl.exe` にしてください。
+
+### 演習 1：コンテナの中の psql を使う（[03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/03_Dockerの基本操作.md)）
+
+```bash
+docker compose up -d
+docker compose exec db psql -U postgres -d grades_db
+```
+
+psql の中で、次を順に打ちます。
+
+```sql
+\dt
+SELECT * FROM students;
+\q
+```
+
+確かめること：5 つの表と、6 人の学生が表示される。
+
+### 演習 2：データが残る・消える（[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/04_Docker_Compose入門.md)）
+
+```bash
+docker compose exec db psql -U postgres -d grades_db -c "INSERT INTO departments (name) VALUES ('test');"
+docker compose down
+docker compose up -d
+docker compose exec db psql -U postgres -d grades_db -c "SELECT * FROM departments;"
+```
+
+確かめること：`down` してもコンテナが消えるだけなので、`test` の行が残っている。次に `docker compose down -v` と `docker compose up -d` を実行して、もう一度 `SELECT` すると、`test` が消えて最初の 3 行に戻る（起動直後につながらないときは、`docker compose ps` で `healthy` を待つ）。
+
+### 演習 3：イメージを作る（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/05_Dockerfileとイメージ作成.md)）
+
+```bash
+docker build -t grades-app:1.0 ../architecture/step3-spring
+docker images grades-app
+```
+
+確かめること：`grades-app` のイメージが一覧に出る。もう一度 `docker build` すると、`CACHED` が表示されて、すぐ終わる。
+
+### 演習 4：アプリと DB をつなぐ（[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/06_アプリとDBをComposeで動かす.md)）
+
+```bash
+docker compose -f compose.yaml -f compose.app.yaml up -d --build
+docker compose -f compose.yaml -f compose.app.yaml logs app      # Started 成績管理アプリ を待つ
+curl http://localhost:8080/students/1/transcript
+```
+
+確かめること：Taro の成績が JSON で返る。次に、[`../architecture/step3-spring/src/main/java/grades/domain/履修.java`](../architecture/step3-spring/src/main/java/grades/domain/履修.java) の `合格点 = 60` を `75` に変えて、アプリだけ作り直す。
+
+```bash
+docker compose -f compose.yaml -f compose.app.yaml up -d --build app
+curl http://localhost:8080/students/1/transcript
+```
+
+起動を待ってから `curl` すると、72 点の「データベース」の `passed` が `false` に変わる。確認できたら、`git restore ../architecture/step3-spring/src/main/java/grades/domain/履修.java` で元に戻す。最後に片付ける。
+
+```bash
+docker compose -f compose.yaml -f compose.app.yaml down
+```
+
+### 演習 5：DB だけ Compose、アプリは IDE（[07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/07_チーム開発での使い方.md)）
+
+JDK 25 と IDE がある人向けです。`docker compose up -d db` で DB だけを起動し、IDE で `architecture/step3-spring` を開いて、環境変数 `DB_PASSWORD` に `.env` の `POSTGRES_PASSWORD` と同じ値を設定してから、`成績管理アプリ` を実行します。
+
+確かめること：`curl http://localhost:8080/students/1/transcript` が返る。
 
 ## 止める・やり直す
 
