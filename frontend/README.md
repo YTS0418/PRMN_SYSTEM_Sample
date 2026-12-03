@@ -107,6 +107,8 @@ psql -U postgres -d grades_db -f db/02_seed.sql
 | Windows コマンドプロンプト | `set DB_PASSWORD=あなたのパスワード` |
 | Windows PowerShell | `$env:DB_PASSWORD = 'あなたのパスワード'` |
 
+`DB_PASSWORD` の代わりに、環境変数 `DB_PASSWORD_FILE` でパスワードを書いたファイルの場所を渡すこともできます（Docker の secrets 用。[Docker 編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）。
+
 接続先を変えるときは、環境変数 `SPRING_DATASOURCE_URL`（例：`jdbc:postgresql://localhost:5432/grades_db`）を設定します。
 
 ## 動かす
