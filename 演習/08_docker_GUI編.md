@@ -23,7 +23,9 @@
    cd docker
    ```
 
-3. `.env` を作っていなければ、`.env.example` をコピーして `.env` を作り（ファイル一覧でコピー＆貼り付けでもよい）、`POSTGRES_PASSWORD` と `PGADMIN_PASSWORD` に値を入れる
+3. `.env` を作っていなければ、次の手順で作る
+   1. 左のファイル一覧で `docker/.env.example` をコピーし、`docker/` に貼り付けて、名前を `.env` にする
+   2. `.env` を開き、`POSTGRES_PASSWORD=` と `PGADMIN_PASSWORD=` の後ろに、自分で決めたパスワードを書いて保存する
 4. DB を起動する
 
    ```bash
@@ -35,7 +37,10 @@
 
 ## 2. Database ツールウィンドウで接続する
 
-[演習 03 の 1 節](03_データベースを用意する_GUI編.md#1-postgresql-に接続する) と同じ手順で、次の値を入れます。
+1. 右側の **Database** を開き、**＋ → データソース → PostgreSQL** を選ぶ
+2. 下の表の値を入れる
+3. **ドライバーファイルのダウンロード** が出たら押し、**接続テスト** が成功したら **OK**
+4. `grades_db → public → テーブル` を開き、テーブルがあることを確認する
 
 | 項目 | 値 |
 |---|---|
@@ -56,7 +61,8 @@
 ## 3. アプリを IDE で動かす
 
 1. `architecture/step3-spring` を開く（[演習 06](06_step3-spring_GUI編.md#1-開いて実行する)）
-2. 実行構成の環境変数に、`.env` の `POSTGRES_PASSWORD` と同じ値を設定する
+2. `src/main/java/grades/成績管理アプリ.java` の ▶ を一度押す（実行構成が作られる。パスワードがないため終了してよい）
+3. 右上の実行構成の名前 → **構成の編集** を開き、**環境変数** の欄に次を入力して **OK**（欄がなければ **オプションの変更 → 環境変数**）。値は `.env` の `POSTGRES_PASSWORD` と同じにする
 
    ```text
    DB_PASSWORD=.env に書いた値
@@ -64,8 +70,8 @@
 
    `DB_PORT` を `5433` などに変えた場合は、続けて `;SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5433/grades_db` を足す
 
-3. `成績管理アプリ` を実行する
-4. ブラウザで <http://localhost:8080/students/1/transcript> を開き、成績が返ることを確認する
+4. もう一度 ▶ で実行し、`Started 成績管理アプリ` と出ることを確認する
+5. ブラウザで <http://localhost:8080/students/1/transcript> を開き、成績が返ることを確認する
 
 ## 4. 片付ける
 
