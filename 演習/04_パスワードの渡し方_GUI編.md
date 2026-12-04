@@ -1,6 +1,13 @@
-# IntelliJ IDEA で進める 03：パスワードの渡し方
+# 演習 04：パスワードの渡し方【GUI編】
 
-[← 前へ：データベースを用意する](02_データベースを用意する.md) ｜ [🏠 目次](00_はじめに.md) ｜ [次へ：database：step2-jdbc を動かす →](04_database_step2-jdbc.md)
+[← 演習 03](03_データベースを用意する_GUI編.md) ｜ [📋 演習の目次](README.md) ｜ [演習 05 →](05_step2-jdbc_GUI編.md)
+
+> [!TIP]
+> **CUI編に切り替える**：[演習 04 のCUI編](04_パスワードの渡し方_CUI編.md)
+
+| 使うフォルダ | 先に読む Lecture | 前提の演習 |
+|---|---|---|
+| （05〜08 で使う） | データベース編 12 章 | 03 |
 
 このサンプルのアプリは、データベースのパスワードを**環境変数 `DB_PASSWORD`** から読みます。IntelliJ IDEA の ▶ で実行するときは、**実行構成**（Run Configuration）で渡します。
 
@@ -32,13 +39,13 @@ flowchart LR
 
 6. もう一度 ▶ で実行する
 
-<!-- 📷 SS: ../images/intellij/ij-03-01-edit-configurations.png -->
-> 📷 **スクショ指定：`ij-03-01-edit-configurations.png`**
+<!-- 📷 SS: ../images/intellij/ij-04-01-edit-configurations.png -->
+> 📷 **スクショ指定：`ij-04-01-edit-configurations.png`**
 > - 画面：右上の実行構成のメニューを開いた状態
 > - 強調：① 実行構成の名前　② 構成の編集
 
-<!-- 📷 SS: ../images/intellij/ij-03-02-env-vars.png -->
-> 📷 **スクショ指定：`ij-03-02-env-vars.png`**
+<!-- 📷 SS: ../images/intellij/ij-04-02-env-vars.png -->
+> 📷 **スクショ指定：`ij-04-02-env-vars.png`**
 > - 画面：実行構成の編集画面で、環境変数の欄を表示した状態
 > - 強調：① オプションの変更　② 環境変数の欄
 > - 撮影前の準備：値は伏せるか、撮影用の仮の値を塗りつぶす
@@ -80,4 +87,4 @@ flowchart LR
 
 ---
 
-[← 前へ：データベースを用意する](02_データベースを用意する.md) ｜ [🏠 目次](00_はじめに.md) ｜ [次へ：database：step2-jdbc を動かす →](04_database_step2-jdbc.md)
+[← 演習 03](03_データベースを用意する_GUI編.md) ｜ [📋 演習の目次](README.md) ｜ [演習 05 →](05_step2-jdbc_GUI編.md)

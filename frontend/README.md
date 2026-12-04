@@ -1,8 +1,8 @@
 # frontend — フロントエンド編（Vaadin）のサンプル
 
-[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md) ｜ [🖱 IntelliJ IDEA（GUI）で進める](../docs/intellij/06_frontend.md)
+[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md) ｜ [▶ 演習へ](#このフォルダを使う演習)
 
-資料：[フロントエンド編（Vaadin）](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md)。成績管理システムの画面を、**Vaadin 25（LTS）**で作った例です。ログイン（DB 認証・ロール）と、権限のテストを含みます。この README だけで、動かせます。
+資料：[フロントエンド編（Vaadin）](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md)。成績管理システムの画面を、**Vaadin 25（LTS）**で作った例です。ログイン（DB 認証・ロール）と、権限のテストを含みます。動かし方は、[演習](#このフォルダを使う演習)にあります。
 
 > [!NOTE]
 > コード・層の呼び名・日本語の名前の決まりは、[ルートの README](../README.md#コードの書き方の決まり) にあります。
@@ -71,62 +71,7 @@
 | Domain | `domain` | 業務のルール（4層編の `step3-spring` と同じ。学科を足している。[フロントエンド編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/09_4層とつなぐ.md)） |
 | Infrastructure | `dataaccess.jdbc` | JdbcClient のリポジトリ、`DBユーザー実装`（`users` を読む） |
 
-## 準備
-
-プロジェクトの作り方と、起動までの手順は、[フロントエンド編 02 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/02_環境構築とプロジェクト作成.md)にあります。
-
-| 必要なもの | 備考 |
-|---|---|
-| JDK 25 | `java -version` で確認する |
-| PostgreSQL | [データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/07_PostgreSQL環境構築.md) |
-| Maven | 不要（同梱の `mvnw` を使う） |
-| インターネット接続 | 初回の起動で、Vaadin が、画面用の部品をダウンロードする（時間がかかる） |
-
-## データベースを用意する
-
-> [!NOTE]
-> IntelliJ IDEA の画面操作で行う手順もあります（[IntelliJ 版 02 章](../docs/intellij/02_データベースを用意する.md)）。
-
-PostgreSQL にデータベース `grades_db` を作り、テーブルとサンプルデータを入れます。**このフォルダ**（`frontend/`）で実行してください。
-
-```bash
-psql -U postgres -c "CREATE DATABASE grades_db"
-psql -U postgres -d grades_db -f db/01_schema.sql
-psql -U postgres -d grades_db -f db/02_seed.sql
-```
-
-`psql` のオプションの意味や、Windows で文字化けするときの対処は、[`architecture/README.md`](../architecture/README.md) の「データベースを用意する」と同じです。
-
-> [!WARNING]
-> `01_schema.sql` は、学習用に**テーブルを先に全部消してから作り直します**。大事なデータが入っている `grades_db` には流さないでください。
-
-### パスワードの渡し方
-
-アプリは、データベースのパスワードを**環境変数 `DB_PASSWORD`** から読みます（コードや設定ファイルに書かないため）。起動するターミナルで、先に設定してください。
-
-| 環境 | 設定の仕方 |
-|---|---|
-| macOS / Linux / Git Bash | `export DB_PASSWORD='あなたのパスワード'` |
-| Windows コマンドプロンプト | `set DB_PASSWORD=あなたのパスワード` |
-| Windows PowerShell | `$env:DB_PASSWORD = 'あなたのパスワード'` |
-
-> [!NOTE]
-> IntelliJ IDEA の ▶ で実行するときは、ターミナルで設定した値は届きません。実行構成で渡します（[IntelliJ 版 03 章](../docs/intellij/03_パスワードの渡し方.md)）。
-
-`DB_PASSWORD` の代わりに、環境変数 `DB_PASSWORD_FILE` でパスワードを書いたファイルの場所を渡すこともできます（Docker の secrets 用。[Docker 編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）。
-
-接続先を変えるときは、環境変数 `SPRING_DATASOURCE_URL`（例：`jdbc:postgresql://localhost:5432/grades_db`）を設定します。
-
-## 動かす
-
-```bash
-cd grades-vaadin
-./mvnw spring-boot:run          # Windows のコマンドプロンプトでは  mvnw.cmd spring-boot:run
-```
-
-ログに `Started 成績管理アプリ` と出たら、ブラウザで <http://localhost:8080> を開きます（止めるときは `Ctrl+C`）。初回は、画面用の部品の準備に時間がかかります。
-
-### ログインできるユーザー（開発・講義用の仮のもの）
+## ログインできるユーザー（開発・講義用の仮のもの）
 
 | ユーザー名 | パスワード | ロール | できること |
 |---|---|---|---|
@@ -141,7 +86,7 @@ cd grades-vaadin
 > [!CAUTION]
 > これは、学習用の**仮のユーザーとパスワード**です。公開するアプリには、絶対に持ち込まないでください（[フロントエンド編 A2](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/A2_本番ビルドとデプロイ.md)）。
 
-### 確かめてみよう（権限）
+## 確かめてみよう（権限）
 
 > [!TIP]
 > まず `teacher01` でログインして、学生一覧を見てから、ログアウトして `student01` でログインし直してみましょう。**同じアドレスでも、見られる画面が変わる**ことが分かります。
@@ -157,28 +102,6 @@ cd grades-vaadin
 |---|---|
 | <img src="../docs/images/frontend/access-denied.png" alt="student01 で、教員だけの画面を開くと、Could not navigate と表示される" width="330"> | <img src="../docs/images/frontend/login-error.png" alt="間違ったパスワードで、ユーザー名またはパスワードが違います、と表示される" width="200"> |
 
-## テスト
-
-```bash
-cd grades-vaadin
-./mvnw test
-```
-
-`権限のテスト` が動きます。データベースも、ブラウザも使わずに、**ユースケースの権限**（学生が他の学生の成績を見られないこと、など）を確かめます（[フロントエンド編 A1](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/A1_画面のテスト.md)）。
-
-> [!NOTE]
-> テストのクラス名は、日本語の「〜テスト」です。Maven の既定では見つからないので、`pom.xml` で、`**/*テスト.java` を対象に指定しています。
-
-## 本番用にビルドする（確認用）
-
-```bash
-cd grades-vaadin
-./mvnw -Pproduction clean package -DskipTests
-java -jar target/grades-vaadin-0.0.1-SNAPSHOT.jar
-```
-
-`-Pproduction` を付けると、開発用の部品（`vaadin-dev`）が jar に入らず、起動のログに `Vaadin is running in production mode` と出ます（[フロントエンド編 A2](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/A2_本番ビルドとデプロイ.md)。Docker で動かすときは、[Docker 編 05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/05_Dockerfileとイメージ作成.md)）。
-
 ## `pom.xml` の要点
 
 | 設定 | 内容 |
@@ -192,6 +115,16 @@ java -jar target/grades-vaadin-0.0.1-SNAPSHOT.jar
 
 > [!WARNING]
 > **このサンプルには、パスワードの再設定、ログイン失敗の回数制限、二要素認証がありません。** 学習用です。公開する場合は、[フロントエンド編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/12_Webアプリの脅威と対策.md)のチェックリストと、[A3](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/A3_発展的な認証.md)を確認してください。
+
+## このフォルダを使う演習
+
+動かし方は、演習にあります（順番は[演習の目次](../演習/README.md)）。
+
+| 演習 | CUI編 | GUI編 |
+|---|---|---|
+| 03：データベースを用意する | [CUI編](../演習/03_データベースを用意する_CUI編.md) | [GUI編](../演習/03_データベースを用意する_GUI編.md) |
+| 04：パスワードの渡し方 | [CUI編](../演習/04_パスワードの渡し方_CUI編.md) | [GUI編](../演習/04_パスワードの渡し方_GUI編.md) |
+| 07：画面（Vaadin） | [CUI編](../演習/07_frontend_CUI編.md) | [GUI編](../演習/07_frontend_GUI編.md) |
 
 ---
 

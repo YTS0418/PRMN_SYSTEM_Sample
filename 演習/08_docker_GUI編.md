@@ -1,8 +1,18 @@
-# IntelliJ IDEA で進める 07：docker：DB だけ Compose で動かす
+# 演習 08：Docker で動かす【GUI編】
 
-[← 前へ：frontend：Vaadin 版を動かす](06_frontend.md) ｜ [🏠 目次](00_はじめに.md)
+[← 演習 07](07_frontend_GUI編.md) ｜ [📋 演習の目次](README.md)
 
-[docker/README.md の演習 5](../../docker/README.md) の GUI 版です。**DB は Docker Compose、アプリは IntelliJ IDEA** で動かします。パソコンに PostgreSQL を入れる必要はありません。
+> [!TIP]
+> **CUI編に切り替える**：[演習 08 のCUI編](08_docker_CUI編.md)
+
+| 使うフォルダ | 先に読む Lecture | 前提の演習 |
+|---|---|---|
+| `docker/` | Docker / Compose 編 | 01、06 |
+
+[CUI編](08_docker_CUI編.md)の「Docker 演習 5」にあたります。**DB は Docker Compose、アプリは IntelliJ IDEA** で動かします。パソコンに PostgreSQL を入れる必要はありません。
+
+> [!NOTE]
+> Docker の操作は、GUI編でもコマンドで行います。GUI編で扱うのは、アプリを IDE で動かす部分だけです。
 
 ## 1. DB を起動する
 
@@ -21,11 +31,11 @@
    docker compose ps
    ```
 
-`db` の STATUS が `healthy` になれば成功です。テーブルとサンプルデータは、**初回の起動で自動的に入る**ので、[02 章](02_データベースを用意する.md) の SQL を流す必要はありません。
+`db` の STATUS が `healthy` になれば成功です。テーブルとサンプルデータは、**初回の起動で自動的に入る**ので、[演習 03](03_データベースを用意する_GUI編.md) の SQL を流す必要はありません。
 
 ## 2. Database ツールウィンドウで接続する
 
-[02 章 1 節](02_データベースを用意する.md#1-postgresql-に接続する) と同じ手順で、次の値を入れます。
+[演習 03 の 1 節](03_データベースを用意する_GUI編.md#1-postgresql-に接続する) と同じ手順で、次の値を入れます。
 
 | 項目 | 値 |
 |---|---|
@@ -35,8 +45,8 @@
 | パスワード | `.env` の `POSTGRES_PASSWORD` |
 | データベース | `grades_db` |
 
-<!-- 📷 SS: ../images/intellij/ij-07-01-docker-datasource.png -->
-> 📷 **スクショ指定：`ij-07-01-docker-datasource.png`**
+<!-- 📷 SS: ../images/intellij/ij-08-01-docker-datasource.png -->
+> 📷 **スクショ指定：`ij-08-01-docker-datasource.png`**
 > - 画面：Docker の DB に接続する設定画面
 > - 強調：① ポート　② データベース grades_db
 > - 撮影前の準備：パスワードは伏せ字のまま撮る
@@ -45,7 +55,7 @@
 
 ## 3. アプリを IDE で動かす
 
-1. `architecture/step3-spring` を開く（[05 章 2 節](05_architecture.md#2-step3-springspring-boot)）
+1. `architecture/step3-spring` を開く（[演習 06](06_step3-spring_GUI編.md#1-開いて実行する)）
 2. 実行構成の環境変数に、`.env` の `POSTGRES_PASSWORD` と同じ値を設定する
 
    ```text
@@ -72,8 +82,8 @@ docker compose down
 | `port is already allocated` | パソコンに入れた PostgreSQL が 5432 を使っている。`.env` に `DB_PORT=5433` と書く |
 | `password authentication failed` | `.env` のパスワードを DB の作成後に変えていないか。接続先が、パソコンの PostgreSQL になっていないか |
 | `Connection refused` | `docker compose ps` で `db` が `healthy` か |
-| テーブルがない | 初期データは初回の起動だけ。[docker/README.md](../../docker/README.md#止めるやり直す) の `down -v` でやり直す（データは消える） |
+| テーブルがない | 初期データは初回の起動だけ。[CUI編の「止める・やり直す」](08_docker_CUI編.md#止めるやり直す) の `down -v` でやり直す（データは消える） |
 
 ---
 
-[← 前へ：frontend：Vaadin 版を動かす](06_frontend.md) ｜ [🏠 目次](00_はじめに.md)
+[← 演習 07](07_frontend_GUI編.md) ｜ [📋 演習の目次](README.md)

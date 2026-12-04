@@ -1,6 +1,25 @@
-# IntelliJ IDEA で進める 01：クローンと JDK
+# 演習 01：準備【GUI編】
 
-[← 前へ：はじめに](00_はじめに.md) ｜ [🏠 目次](00_はじめに.md) ｜ [次へ：データベースを用意する →](02_データベースを用意する.md)
+[📋 演習の目次](README.md) ｜ [演習 02 →](02_step1-memory_GUI編.md)
+
+> [!TIP]
+> **CUI編に切り替える**：[演習 01 のCUI編](01_準備_CUI編.md)
+
+| 使うフォルダ | 先に読む Lecture | 前提の演習 |
+|---|---|---|
+| リポジトリ全体 | Git 00 章、Java 入門 01 章 | なし |
+
+> [!IMPORTANT]
+> GUI編はベータ版です。IntelliJ IDEA の**画面の操作とメニュー名は、実機で未確認**です。スクリーンショットも撮影前の箇所があります。画面が説明と違う場合は、違う箇所をメモして共有してください。
+
+## 必要なもの
+
+| 必要なもの | 備考 |
+|---|---|
+| Git | [Git 00 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Git/00_Git導入・初期設定.md) |
+| IntelliJ IDEA | 2025.3 以降を想定。New UI、日本語表示で説明します |
+| JDK 25 | この演習で、IDE からダウンロードすることもできます |
+| PostgreSQL | [データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/07_PostgreSQL環境構築.md)（演習 08 の Docker を使う手順では不要） |
 
 GitHub のサンプルを自分のパソコンにコピー（**クローン**）して、IntelliJ IDEA で実行できる状態にします。
 
@@ -21,9 +40,9 @@ GitHub のサンプルを自分のパソコンにコピー（**クローン**）
 4. **クローン** を押す
 5. プロジェクトを信頼するか聞かれたら、URL が上のものと同じことを確認して、信頼する
 
-![IntelliJ IDEA のウェルカム画面（リポジトリのクローン）](../images/intellij/ij-02-01-welcome-clone.png)
+![IntelliJ IDEA のウェルカム画面（リポジトリのクローン）](../docs/images/intellij/ij-02-01-welcome-clone.png)
 
-![IntelliJ IDEA のリポジトリのクローン画面](../images/intellij/ij-02-02-clone-dialog.png)
+![IntelliJ IDEA のリポジトリのクローン画面](../docs/images/intellij/ij-02-02-clone-dialog.png)
 
 ## 2. JDK 25 を指定する
 
@@ -59,7 +78,7 @@ SDK は、**プロジェクト（開いたフォルダ）ごと**の設定です
 
 | サンプル | `pom.xml` | ソースルートの指定 | 開き方 |
 |---|---|---|---|
-| `architecture/step1-memory` | なし | **手動**で `src` を指定する（下の手順） | リポジトリ全体を開いたままでよい |
+| `architecture/step1-memory`（演習 02） | なし | **手動**で `src` を指定する（下の手順） | リポジトリ全体を開いたままでよい |
 | `database/step2-jdbc` | あり | `pom.xml` から自動（`src`） | **そのフォルダを開く** |
 | `architecture/step3-spring` | あり | 自動（`src/main/java`、`src/test/java`） | **そのフォルダを開く** |
 | `frontend/grades-vaadin` | あり | 自動（`src/main/java`、`src/test/java`） | **そのフォルダを開く** |
@@ -103,4 +122,4 @@ SDK は、**プロジェクト（開いたフォルダ）ごと**の設定です
 
 ---
 
-[← 前へ：はじめに](00_はじめに.md) ｜ [🏠 目次](00_はじめに.md) ｜ [次へ：データベースを用意する →](02_データベースを用意する.md)
+[📋 演習の目次](README.md) ｜ [演習 02 →](02_step1-memory_GUI編.md)

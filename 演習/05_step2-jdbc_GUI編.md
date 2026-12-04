@@ -1,8 +1,15 @@
-# IntelliJ IDEA で進める 04：database：step2-jdbc を動かす
+# 演習 05：Java からデータベースを使う【GUI編】
 
-[← 前へ：パスワードの渡し方](03_パスワードの渡し方.md) ｜ [🏠 目次](00_はじめに.md) ｜ [次へ：architecture：step1・step3 を動かす →](05_architecture.md)
+[← 演習 04](04_パスワードの渡し方_GUI編.md) ｜ [📋 演習の目次](README.md) ｜ [演習 06 →](06_step3-spring_GUI編.md)
 
-保存先が PostgreSQL の版（[database/README.md](../../database/README.md)）を動かします。先に、[02 章](02_データベースを用意する.md) で `database/db/` の SQL を流してください。
+> [!TIP]
+> **CUI編に切り替える**：[演習 05 のCUI編](05_step2-jdbc_CUI編.md)
+
+| 使うフォルダ | 先に読む Lecture | 前提の演習 |
+|---|---|---|
+| `database/step2-jdbc` | データベース編 12 章 | 03（`database/db`）、04 |
+
+保存先が PostgreSQL の版（[database/README.md](../database/README.md)）を動かします。先に、[演習 03](03_データベースを用意する_GUI編.md) で `database/db/` の SQL を流してください。
 
 ## 1. プロジェクトを開く
 
@@ -10,12 +17,12 @@
 2. ライブラリのダウンロードが終わるまで待つ
 3. **`src` が青色（ソースルート）** になっていることを確認する
 
-このサンプルは、Maven の標準（`src/main/java`）ではなく、`pom.xml` の `<sourceDirectory>src</sourceDirectory>` で `src` をソースの場所にしています。そのため、`pom.xml` が読み込まれれば自動で指定されます。青くならないときは、[01 章 3 節](01_クローンとJDK.md#3-ソースルートを理解する) を見てください。
+このサンプルは、Maven の標準（`src/main/java`）ではなく、`pom.xml` の `<sourceDirectory>src</sourceDirectory>` で `src` をソースの場所にしています。そのため、`pom.xml` が読み込まれれば自動で指定されます。青くならないときは、[演習 01 の 3 節](01_準備_GUI編.md#3-ソースルートを理解する) を見てください。
 
-SDK が 25 かも確認します（[01 章 2 節](01_クローンとJDK.md#2-jdk-25-を指定する)）。
+SDK が 25 かも確認します（[演習 01 の 2 節](01_準備_GUI編.md#2-jdk-25-を指定する)）。
 
-<!-- 📷 SS: ../images/intellij/ij-04-01-step2-opened.png -->
-> 📷 **スクショ指定：`ij-04-01-step2-opened.png`**
+<!-- 📷 SS: ../images/intellij/ij-05-01-step2-opened.png -->
+> 📷 **スクショ指定：`ij-05-01-step2-opened.png`**
 > - 画面：step2-jdbc を開いたプロジェクトツリー
 > - 強調：① 青い src　② pom.xml
 
@@ -25,12 +32,12 @@ SDK が 25 かも確認します（[01 章 2 節](01_クローンとJDK.md#2-jdk
 > **CUI でいうと**：`export DB_PASSWORD=…` のあと、`mvn compile exec:java`
 
 1. `src/grades/Main.java` を開き、`main` の横の ▶ を押す
-2. [03 章](03_パスワードの渡し方.md) の手順で、実行構成の環境変数に `DB_PASSWORD` を設定する
+2. [演習 04](04_パスワードの渡し方_GUI編.md) の手順で、実行構成の環境変数に `DB_PASSWORD` を設定する
 3. もう一度実行する
 4. 下の実行ウィンドウにメニューが出たら、クリックしてから番号を入力する
 
-<!-- 📷 SS: ../images/intellij/ij-04-02-run-main.png -->
-> 📷 **スクショ指定：`ij-04-02-run-main.png`**
+<!-- 📷 SS: ../images/intellij/ij-05-02-run-main.png -->
+> 📷 **スクショ指定：`ij-05-02-run-main.png`**
 > - 画面：実行ウィンドウに成績管理のメニューが出た状態
 > - 強調：① ▶　② メニューと入力欄
 
@@ -41,7 +48,7 @@ IntelliJ IDEA の ▶ だけで実行できるので、Maven を別にインス�
 
 1. 右側の **Maven** を開き、**Lifecycle → compile** をダブルクリックする
 2. **Plugins → exec → exec:java** をダブルクリックする
-3. パスワードのエラーが出たら、Maven の実行構成に `DB_PASSWORD` を設定する（[03 章 3 節](03_パスワードの渡し方.md#3-maven-から実行する場合)）
+3. パスワードのエラーが出たら、Maven の実行構成に `DB_PASSWORD` を設定する（[演習 04 の 3 節](04_パスワードの渡し方_GUI編.md#3-maven-から実行する場合)）
 
 </details>
 
@@ -51,8 +58,8 @@ IntelliJ IDEA の ▶ だけで実行できるので、Maven を別にインス�
 2. Database ツールウィンドウで `students` と `enrollments` を開き（開いていた場合は**更新**）、追加した行があることを確認する
 3. もう一度実行して、成績一覧を表示する
 
-<!-- 📷 SS: ../images/intellij/ij-04-03-data-remains.png -->
-> 📷 **スクショ指定：`ij-04-03-data-remains.png`**
+<!-- 📷 SS: ../images/intellij/ij-05-03-data-remains.png -->
+> 📷 **スクショ指定：`ij-05-03-data-remains.png`**
 > - 画面：アプリを終了したあとの enrollments テーブル
 > - 強調：① 追加した行
 
@@ -72,10 +79,10 @@ IntelliJ IDEA の ▶ だけで実行できるので、Maven を別にインス�
 | 症状 | 確認すること |
 |---|---|
 | ▶ が出ない | `database/step2-jdbc` を開いているか。`src` が青いか |
-| `DB_PASSWORD が設定されていません` | [03 章](03_パスワードの渡し方.md) |
-| `relation "students" does not exist` | [02 章](02_データベースを用意する.md) の SQL を、`grades_db` に流したか |
+| `DB_PASSWORD が設定されていません` | [演習 04](04_パスワードの渡し方_GUI編.md) |
+| `relation "students" does not exist` | [演習 03](03_データベースを用意する_GUI編.md) の SQL を、`grades_db` に流したか |
 | `Connection refused` | PostgreSQL が起動しているか |
 
 ---
 
-[← 前へ：パスワードの渡し方](03_パスワードの渡し方.md) ｜ [🏠 目次](00_はじめに.md) ｜ [次へ：architecture：step1・step3 を動かす →](05_architecture.md)
+[← 演習 04](04_パスワードの渡し方_GUI編.md) ｜ [📋 演習の目次](README.md) ｜ [演習 06 →](06_step3-spring_GUI編.md)

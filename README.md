@@ -8,7 +8,7 @@
 > 資料では考え方（なぜ・何を・どこに）を説明し、このリポジトリでは**どう書くか**を確認します。資料を読みながら、このリポジトリのコードを IDE で開いておくのがおすすめです。
 
 > [!IMPORTANT]
-> **はじめての人へ**：GitHub からクローンして動かすまでの手順は、[サンプルを IntelliJ IDEA にクローンする](docs/intellij/01_クローンとJDK.md)を見てください。
+> **はじめての人へ**：[演習の目次](演習/README.md)から始めてください。番号の順に進めます。
 
 <img src="docs/images/frontend/students.png" alt="frontend/ で動く、成績管理システムの学生一覧の画面（教員でログインした画面）" width="560">
 
@@ -16,51 +16,34 @@
 
 ## 目次
 
-資料ごとにフォルダを分けてあり、**各フォルダは、それだけで動かせます**（必要な SQL なども、フォルダの中に入っています）。動かし方は、各フォルダの `README.md` にあります。
+**01 から順に進めます。** 同じ番号の CUI編と GUI編は同じ内容なので、どちらか一方を読んでください。
 
-| フォルダ | 対応する資料 | 内容 | 動かし方 |
-|---|---|---|---|
-| [`database/`](database/) | [データベース編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/00_はじめに.md) | テーブル定義とサンプルデータ（`db/`）、JdbcClient で PostgreSQL に保存する Java（`step2-jdbc/`） | [database/README.md](database/README.md) |
-| [`architecture/`](architecture/) | [4層アーキテクチャ編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/00_はじめに.md) | 4 層に分けた成績管理。メモリ版（`step1-memory/`）と Spring Boot 版（`step3-spring/`） | [architecture/README.md](architecture/README.md) |
-| [`upstream/`](upstream/) | [上流工程](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/上流工程/00_はじめに.md) | ユースケース記述と、コードから起こした確認用の文章 | [upstream/ユースケース記述.md](upstream/ユースケース記述.md) |
-| [`frontend/`](frontend/) | [フロントエンド編（Vaadin）](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md) | Vaadin 25 で作った画面、ログイン（DB 認証・ロール）、権限のテスト（`db/`、`grades-vaadin/`） | [frontend/README.md](frontend/README.md) |
-| [`docker/`](docker/) | [Docker / Compose 編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/00_はじめに.md) | PostgreSQL・pgAdmin・アプリを Docker Compose で動かす（`compose.yaml` など）。各アプリのフォルダには `Dockerfile` | [docker/README.md](docker/README.md) |
+<img src="docs/images/exercises/roadmap.svg" alt="演習の進め方。01 準備から 08 Docker で動かすまで、番号の順に進める" width="560">
 
-```mermaid
-flowchart LR
-    db["database/<br>PostgreSQL・JDBC"]
-    arch["architecture/<br>step1（メモリ）<br>step3（Spring Boot）"]
-    up["upstream/<br>ユースケース記述"]
-    fe["frontend/<br>Vaadin・ログイン"]
-    dk["docker/<br>Compose・Dockerfile"]
-    up -.->|"元になる"| arch
-    up -.->|"元になる"| fe
-    dk -.->|"DB を動かす"| db
-    dk -.->|"アプリを動かす"| arch
-    dk -.->|"アプリを動かす"| fe
-```
+| 番号 | やること | CUI編（コマンド） | GUI編（IntelliJ IDEA） |
+|:-:|---|:-:|:-:|
+| 01 | 準備 | [CUI編](演習/01_準備_CUI編.md) | [GUI編](演習/01_準備_GUI編.md) |
+| 02 | メモリ版を動かす | [CUI編](演習/02_step1-memory_CUI編.md) | [GUI編](演習/02_step1-memory_GUI編.md) |
+| 03 | データベースを用意する | [CUI編](演習/03_データベースを用意する_CUI編.md) | [GUI編](演習/03_データベースを用意する_GUI編.md) |
+| 04 | パスワードの渡し方 | [CUI編](演習/04_パスワードの渡し方_CUI編.md) | [GUI編](演習/04_パスワードの渡し方_GUI編.md) |
+| 05 | Java からデータベースを使う | [CUI編](演習/05_step2-jdbc_CUI編.md) | [GUI編](演習/05_step2-jdbc_GUI編.md) |
+| 06 | Spring Boot 版（Web API とテスト） | [CUI編](演習/06_step3-spring_CUI編.md) | [GUI編](演習/06_step3-spring_GUI編.md) |
+| 07 | 画面を作る（Vaadin） | [CUI編](演習/07_frontend_CUI編.md) | [GUI編](演習/07_frontend_GUI編.md) |
+| 08 | Docker で動かす | [CUI編](演習/08_docker_CUI編.md) | [GUI編](演習/08_docker_GUI編.md) |
+
+- 各演習で使うフォルダと、先に読む資料は、それぞれのページの冒頭にあります。
+- CUI編と GUI編の違いや、GUI編の注意は、[演習の目次](演習/README.md)にあります。
+- 読み物：[ユースケース記述](upstream/ユースケース記述.md)（[上流工程](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/上流工程/00_はじめに.md)の資料に対応）
 
 > [!NOTE]
-> フォルダどうしは、**実行時には依存しません**。同じ成績管理システムを題材にしているため、Java のコードや SQL の一部は、**フォルダごとにコピー**を持っています（独立して動かすためです）。コピーの内容がずれていないかは、[`tools/check-db-copies.sh`](tools/check-db-copies.sh) で確認できます。
-
-### IntelliJ IDEA（GUI）で進める
-
-各フォルダの `README.md` は、コマンド（CUI）で進める手順です。IntelliJ IDEA の画面操作で進める人は、[`docs/intellij/`](docs/intellij/00_はじめに.md) を見てください。
-
-### 共通の準備
-
-| 必要なもの | 使うフォルダ | 備考 |
-|---|---|---|
-| JDK 25 | すべて | `java -version` で確認する（[Java 入門 01 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/付録/Java入門/01_Javaとは・環境構築.md)） |
-| PostgreSQL | `database/`、`architecture/step3-spring/`、`frontend/` | [データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/07_PostgreSQL環境構築.md) |
-| Maven | `database/step2-jdbc/` | `step3-spring` は同梱の `mvnw` を使うので不要。IDE（IntelliJ IDEA など）で開いてもよい |
+> コードは資料ごとのフォルダ（[`database/`](database/)、[`architecture/`](architecture/)、[`frontend/`](frontend/)、[`docker/`](docker/)）にあり、各フォルダの `README.md` でコードを説明しています。`docker/` を除き、フォルダどうしは**実行時には依存しません**（Java のコードや SQL は、フォルダごとにコピーを持っています）。コピーがずれていないかは、[`tools/check-db-copies.sh`](tools/check-db-copies.sh) で確認できます。
 
 ## テスト
 
 | フォルダ | 実行する場所で | 内容 |
 |---|---|---|
-| `architecture/step3-spring/` | `./mvnw test`（Docker Desktop が必要） | 単体テストと、PostgreSQL を使う結合テスト。[実行方法](architecture/README.md) |
-| `frontend/grades-vaadin/` | `./mvnw test` | 権限のテスト。[実行方法](frontend/README.md) |
+| `architecture/step3-spring/` | `./mvnw test`（Docker Desktop が必要） | 単体テストと、PostgreSQL を使う結合テスト。実行方法：[CUI](演習/06_step3-spring_CUI編.md) / [GUI](演習/06_step3-spring_GUI編.md) |
+| `frontend/grades-vaadin/` | `./mvnw test` | 権限のテスト。実行方法：[CUI](演習/07_frontend_CUI編.md) / [GUI](演習/07_frontend_GUI編.md) |
 
 push と Pull Request のたびに、GitHub Actions が、この 2 つのテストを実行します（[`.github/workflows/test.yml`](.github/workflows/test.yml)）。解説は、[開発環境・品質編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/00_はじめに.md)にあります。エディタの基本の設定は、[`.editorconfig`](.editorconfig) にまとめています。
 
