@@ -1,6 +1,6 @@
 # 演習 08：Docker で動かす【GUI編】
 
-[← 演習 07](07_frontend_GUI編.md) ｜ [📋 演習の目次](README.md)
+[← 演習 07](07_frontend_GUI編.md) ｜ [📋 演習の目次](README.md) ｜ [演習 09 →](09_片付けと最終確認_GUI編.md)
 
 > [!TIP]
 > **CUI編に切り替える**：[演習 08 のCUI編](08_docker_CUI編.md)
@@ -92,4 +92,4 @@ docker compose down
 
 ---
 
-[← 演習 07](07_frontend_GUI編.md) ｜ [📋 演習の目次](README.md)
+[← 演習 07](07_frontend_GUI編.md) ｜ [📋 演習の目次](README.md) ｜ [演習 09 →](09_片付けと最終確認_GUI編.md)

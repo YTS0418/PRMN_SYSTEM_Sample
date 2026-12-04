@@ -2,11 +2,11 @@
 
 [🏠 サンプルの目次](../README.md#目次)
 
-**番号の順（01 → 08）に進めます。** 各演習には、CUI編と GUI編の 2 つがあります。
+**番号の順（01 → 09）に進めます。** 各演習には、CUI編と GUI編の 2 つがあります。
 
 ## 進める順番
 
-<img src="../docs/images/exercises/roadmap.svg" alt="演習の進め方。01 準備から 08 Docker で動かすまで、番号の順に進める" width="560">
+<img src="../docs/images/exercises/roadmap.svg" alt="演習の進め方。01 準備から 09 片付けと最終確認まで、番号の順に進める" width="560">
 
 | 番号 | やること | CUI編（コマンド） | GUI編（IntelliJ IDEA） |
 |:-:|---|:-:|:-:|
@@ -18,6 +18,7 @@
 | 06 | Spring Boot 版（Web API とテスト） | [CUI編](06_step3-spring_CUI編.md) | [GUI編](06_step3-spring_GUI編.md) |
 | 07 | 画面を作る（Vaadin） | [CUI編](07_frontend_CUI編.md) | [GUI編](07_frontend_GUI編.md) |
 | 08 | Docker で動かす | [CUI編](08_docker_CUI編.md) | [GUI編](08_docker_GUI編.md) |
+| 09 | 片付けと最終確認 | [CUI編](09_片付けと最終確認_CUI編.md) | [GUI編](09_片付けと最終確認_GUI編.md) |
 
 各演習で使うフォルダと、先に読む資料は、それぞれのページの冒頭にあります。
 

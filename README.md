@@ -18,7 +18,7 @@
 
 **01 から順に進めます。** 同じ番号の CUI編と GUI編は同じ内容なので、どちらか一方を読んでください。
 
-<img src="docs/images/exercises/roadmap.svg" alt="演習の進め方。01 準備から 08 Docker で動かすまで、番号の順に進める" width="560">
+<img src="docs/images/exercises/roadmap.svg" alt="演習の進め方。01 準備から 09 片付けと最終確認まで、番号の順に進める" width="560">
 
 | 番号 | やること | CUI編（コマンド） | GUI編（IntelliJ IDEA） |
 |:-:|---|:-:|:-:|
@@ -30,6 +30,7 @@
 | 06 | Spring Boot 版（Web API とテスト） | [CUI編](演習/06_step3-spring_CUI編.md) | [GUI編](演習/06_step3-spring_GUI編.md) |
 | 07 | 画面を作る（Vaadin） | [CUI編](演習/07_frontend_CUI編.md) | [GUI編](演習/07_frontend_GUI編.md) |
 | 08 | Docker で動かす | [CUI編](演習/08_docker_CUI編.md) | [GUI編](演習/08_docker_GUI編.md) |
+| 09 | 片付けと最終確認 | [CUI編](演習/09_片付けと最終確認_CUI編.md) | [GUI編](演習/09_片付けと最終確認_GUI編.md) |
 
 - 各演習で使うフォルダと、先に読む資料は、それぞれのページの冒頭にあります。
 - CUI編と GUI編の違いや、GUI編の注意は、[演習の目次](演習/README.md)にあります。

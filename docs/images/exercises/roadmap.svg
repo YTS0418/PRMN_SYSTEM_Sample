@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" font-family="'Noto Sans CJK JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="720" viewBox="0 0 640 720" role="img" font-family="'Noto Sans CJK JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif">
 <title>演習の進め方</title>
-<desc>演習は 01 から 08 の順に進める。01 準備、02 メモリ版を動かす、03 データベースを用意する、04 パスワードの渡し方、05 Java からデータベースを使う、06 Spring Boot 版（Web API とテスト）、07 画面を作る（Vaadin）、08 Docker で動かす</desc>
-<rect width="640" height="640" fill="#FFFFFF"/>
+<desc>演習は 01 から 08 の順に進める。01 準備、02 メモリ版を動かす、03 データベースを用意する、04 パスワードの渡し方、05 Java からデータベースを使う、06 Spring Boot 版（Web API とテスト）、07 画面を作る（Vaadin）、08 Docker で動かす、09 片付けと最終確認</desc>
+<rect width="640" height="720" fill="#FFFFFF"/>
 <rect x="16" y="16" width="120" height="140" rx="8" fill="#EAF3FB"/><text x="76" y="92.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#1F6FB2">はじめる</text>
 <rect x="148" y="16" width="476" height="64" rx="8" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="1.5"/><circle cx="184" cy="48" r="19" fill="#1F6FB2"/><text x="184" y="54" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">01</text><text x="218" y="44" font-size="18" font-weight="bold" fill="#1F2328">準備</text><text x="218" y="66" font-size="14" fill="#57606A">クローン、JDK などの用意</text>
 <path d="M184 80 V87" stroke="#57606A" stroke-width="2"/><path d="M178 84 L184 92 L190 84 Z" fill="#57606A"/>
@@ -21,4 +21,7 @@
 <rect x="16" y="560" width="120" height="64" rx="8" fill="#F1ECFA"/><text x="76" y="598.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#6B4BA3">運用</text>
 <path d="M184 544 V555" stroke="#57606A" stroke-width="2"/><path d="M178 552 L184 560 L190 552 Z" fill="#57606A"/>
 <rect x="148" y="560" width="476" height="64" rx="8" fill="#FFFFFF" stroke="#6B4BA3" stroke-width="1.5"/><circle cx="184" cy="592" r="19" fill="#6B4BA3"/><text x="184" y="598" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">08</text><text x="218" y="588" font-size="18" font-weight="bold" fill="#1F2328">Docker で動かす</text><text x="218" y="610" font-size="14" fill="#57606A">docker/</text>
+<rect x="16" y="640" width="120" height="64" rx="8" fill="#F0F2F4"/><text x="76" y="678.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#57606A">終わる</text>
+<path d="M184 624 V635" stroke="#57606A" stroke-width="2"/><path d="M178 632 L184 640 L190 632 Z" fill="#57606A"/>
+<rect x="148" y="640" width="476" height="64" rx="8" fill="#FFFFFF" stroke="#57606A" stroke-width="1.5"/><circle cx="184" cy="672" r="19" fill="#57606A"/><text x="184" y="678" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">09</text><text x="218" y="668" font-size="18" font-weight="bold" fill="#1F2328">片付けと最終確認</text><text x="218" y="690" font-size="14" fill="#57606A">何も動いていないことを確かめる</text>
 </svg>

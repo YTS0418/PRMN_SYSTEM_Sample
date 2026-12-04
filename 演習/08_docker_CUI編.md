@@ -1,6 +1,6 @@
 # 演習 08：Docker で動かす【CUI編】
 
-[← 演習 07](07_frontend_CUI編.md) ｜ [📋 演習の目次](README.md)
+[← 演習 07](07_frontend_CUI編.md) ｜ [📋 演習の目次](README.md) ｜ [演習 09 →](09_片付けと最終確認_CUI編.md)
 
 > [!TIP]
 > **GUI編に切り替える**：[演習 08 のGUI編](08_docker_GUI編.md)
@@ -274,6 +274,7 @@ flowchart LR
 | `additional privileges requested: pass "--allow=fs.read=…"`（ビルド中） | クローンした場所のパスに日本語が含まれている（[下の対処](#additional-privileges-requested-と出るmacos)） |
 | `.env に POSTGRES_PASSWORD を設定してください` と出る | `.env` が無い、または値が空。`.env.example` から作って、値を入れる |
 | 5432 番ポートが使用中（`port is already allocated`） | このパソコンに入れた PostgreSQL が動いている。停止するか、`.env` に `DB_PORT=5433` と書いて、`docker compose up -d` をやり直す。psql などは `5433` 番に、IDE のアプリは `SPRING_DATASOURCE_URL` で `localhost:5433` につなぐ |
+| `down` で `Network docker_default Resource is still in use` と出る | `app` のコンテナが残っている。**起動したときと同じ `-f`** を付けて `down` する（Web API は `docker compose -f compose.yaml -f compose.app.yaml down`、Vaadin 版は `compose.app.yaml` を `compose.vaadin.yaml` にする）。`-v` を付けなければ、データは残る |
 | `no such service: app` | `-f compose.yaml -f compose.app.yaml` を付け忘れた（`ps`・`logs`・`down` にも必要） |
 | `環境変数 DB_PASSWORD … が設定されていません`（`app` のログ） | 古い `compose.app.yaml` / `compose.vaadin.yaml` を使っている。`DB_PASSWORD: ${POSTGRES_PASSWORD...}` を渡す設定に更新する（アプリは `SPRING_DATASOURCE_PASSWORD` ではなく `DB_PASSWORD` を確認する） |
 | `external secret not found: db_password`（Docker 演習 7） | 先に `docker secret create` を実行する |
@@ -310,4 +311,4 @@ flowchart LR
 
 ---
 
-[← 演習 07](07_frontend_CUI編.md) ｜ [📋 演習の目次](README.md)
+[← 演習 07](07_frontend_CUI編.md) ｜ [📋 演習の目次](README.md) ｜ [演習 09 →](09_片付けと最終確認_CUI編.md)
