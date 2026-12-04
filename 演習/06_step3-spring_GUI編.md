@@ -48,12 +48,47 @@ API の一覧と、状態コードの意味は、[architecture の README](../ar
 
 ## 2. API を試す
 
-`GET` は、ブラウザで <http://localhost:8080/students/1/transcript> を開くと確認できます。
+アプリに HTTP リクエストを送り、返ってくる結果を確かめます。**1 節で起動したアプリは、止めずに**進めます。
 
-`POST` と `PUT` は、`curl` の代わりに **HTTP クライアント**が使えます（Ultimate の機能。使えない人は、[CUI編の `curl`](06_step3-spring_CUI編.md#3-api-を試すpost--put) を、IDE のターミナルで実行します）。
+| 順番 | 送るもの | 内容 | 成功のステータス |
+|:-:|---|---|:-:|
+| 2-2 | `GET /students/1/transcript` | 学生 1（Taro）の成績一覧を見る | `200` |
+| 2-3 | `POST /students` | 学生を 1 人登録する | `200` |
+| 2-4 | `PUT /students/1/enrollments` | Taro の成績を 1 件登録する | `204` |
+| 2-5 | `GET /students/1/transcript` | 登録した成績が増えたことを見る | `200` |
 
-1. **ファイル → 新規 → HTTP リクエスト** で、`test.http` のようなファイルを作る（学習用なので、コミットしなくてかまいません）
-2. 次の内容を貼り付ける
+### 2-1. リクエストを書くファイルを作る
+
+IntelliJ IDEA の **HTTP クライアント**を使います。
+
+1. 左のファイル一覧で、一番上の `step3-spring` を右クリックする
+2. **新規 → HTTP リクエスト** を選び、名前を `test` にする（`test.http` ができる）
+3. 最初から何か書かれていたら、すべて消す
+
+このファイルは学習用なので、コミットしなくてかまいません。
+
+> [!NOTE]
+> **HTTP リクエスト** がメニューにない場合（HTTP クライアントは Ultimate の機能です）は、IDE の下の **ターミナル**で、[CUI編の 2 節](06_step3-spring_CUI編.md#2-api-を試すget)と [3 節](06_step3-spring_CUI編.md#3-api-を試すpost--put)の `curl` を実行してください。
+
+### 2-2. 成績一覧を見る（GET）
+
+1. `test.http` に、次の内容を貼り付ける
+
+   ```http
+   ### 成績一覧を取得する
+   GET http://localhost:8080/students/1/transcript
+   ```
+
+2. `GET` の行の左にある **▶** を押す
+3. 下に開く結果で、次の 2 つを確認する
+   - 1 行目の近くに `200` と表示されている
+   - JSON に `"studentName": "Taro"` があり、`lines`（成績の明細）と `average`（平均点）が続いている
+
+[演習 03](03_データベースを用意する_GUI編.md) の SQL を流した直後なら、明細は 3 件、平均点は `69.0` です。
+
+### 2-3. 学生を登録する（POST）
+
+1. `test.http` の**末尾に追加**する（`###` は、リクエストの区切りです）
 
    ```http
    ### 学生を登録する
@@ -61,18 +96,33 @@ API の一覧と、状態コードの意味は、[architecture の README](../ar
    Content-Type: application/json
 
    {"name": "Mika", "departmentId": 3, "enrolledYear": 2025}
+   ```
 
+   `Content-Type` の行と本文の間の**空行は、消さないでください**。
+
+2. `POST` の行の ▶ を押す
+3. `200` と、登録した学生の JSON（新しい `id` と `"name": "Mika"`）が返ることを確認する
+
+### 2-4. 成績を登録する（PUT）
+
+1. 末尾に追加する
+
+   ```http
    ### 成績を登録する
    PUT http://localhost:8080/students/1/enrollments
    Content-Type: application/json
 
    {"courseId": 1, "academicYear": 2025, "score": 80}
-
-   ### 成績一覧を取得する
-   GET http://localhost:8080/students/1/transcript
    ```
 
-3. 各リクエストの左の ▶ を押す
+2. `PUT` の行の ▶ を押す
+3. `204` を確認する。**本文が空なのは正常**です
+
+URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 80」という意味です。
+
+### 2-5. 登録できたことを確かめる
+
+2-2 の `GET` の ▶ を、もう一度押します。2025 年度の明細が 1 件増え、平均点が変わっていれば成功です（SQL を流した直後から進めた場合は、`71.75`）。Database ツールウィンドウで `enrollments` テーブルを開いても確認できます。
 
 <!-- 📷 SS: ../images/intellij/ij-06-03-http-client.png -->
 > 📷 **スクショ指定：`ij-06-03-http-client.png`**
@@ -80,7 +130,15 @@ API の一覧と、状態コードの意味は、[architecture の README](../ar
 > - 強調：① リクエストの ▶　② ステータス（200、204）
 > - 撮影前の準備：step3-spring を起動しておく
 
-[README の「確かめてみよう」](../architecture/README.md#確かめてみよう)（`404`、`400`、上書き）も、URL や値を変えて試してください。登録した結果は、Database ツールウィンドウでも確認できます。
+### 2-6. エラーと上書きを確かめる
+
+`test.http` の値を書き換えて、▶ を押します（[README の「確かめてみよう」](../architecture/README.md#確かめてみよう)）。
+
+| 書き換える場所 | 結果 |
+|---|---|
+| `GET` の URL の `students/1` を `students/999` にする | `404`（学生がいない） |
+| `PUT` の `"score": 80` を `150` にする | `400`（点数は 0〜100） |
+| `PUT` の `"score"` を `90` にして送り、`GET` する | 明細は増えず、点数が `90` に上書きされる |
 
 ## 3. テストを実行する
 
