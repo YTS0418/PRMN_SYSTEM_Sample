@@ -18,7 +18,7 @@
 2. `src/grades/Main.java` を開き、`main` の横の ▶ を押す
 3. 下の実行ウィンドウをクリックして、番号を入力する
 
-<!-- 📷 SS: ../images/intellij/ij-02-01-step1-run.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-02-01-step1-run.png -->
 > 📷 **スクショ指定：`ij-02-01-step1-run.png`**
 > - 画面：step1-memory を実行して、点数に 150 を入れた状態
 > - 強調：① 青い src　② 点数のエラーの表示

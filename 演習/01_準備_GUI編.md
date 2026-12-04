@@ -53,7 +53,7 @@ GitHub のサンプルを自分のパソコンにコピー（**クローン**）
 2. **プロジェクト** の **SDK** で、25 を選ぶ
 3. 一覧にないときは、**JDK のダウンロード** から、バージョン 25、ベンダーは Eclipse Temurin を選ぶ
 
-<!-- 📷 SS: ../images/intellij/ij-01-01-project-sdk.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-01-01-project-sdk.png -->
 > 📷 **スクショ指定：`ij-01-01-project-sdk.png`**
 > - 画面：プロジェクト構造の「プロジェクト」の画面
 > - 強調：① SDK の欄（25）
@@ -69,7 +69,7 @@ SDK は、**プロジェクト（開いたフォルダ）ごと**の設定です
 | 指定できている | `src` や `src/main/java` のフォルダが**青色**。`main` の横に ▶ が出る |
 | 指定できていない | フォルダが普通の色。ファイルがコーヒーのマークになる、「ソースルートの外にある」という警告が出る、▶ が出ない |
 
-<!-- 📷 SS: ../images/intellij/ij-01-02-source-root-before-after.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-01-02-source-root-before-after.png -->
 > 📷 **スクショ指定：`ij-01-02-source-root-before-after.png`**
 > - 画面：左のプロジェクトツリー。ソースルート指定の前と後を並べる
 > - 強調：① 指定前の src　② 指定後の青い src
@@ -88,7 +88,7 @@ SDK は、**プロジェクト（開いたフォルダ）ごと**の設定です
 1. 左のファイル一覧で `architecture/step1-memory/src` を右クリックする
 2. **ディレクトリをマーク → ソースルート** を選ぶ
 
-<!-- 📷 SS: ../images/intellij/ij-01-03-mark-sources-root.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-01-03-mark-sources-root.png -->
 > 📷 **スクショ指定：`ij-01-03-mark-sources-root.png`**
 > - 画面：src を右クリックしたメニュー
 > - 強調：① ディレクトリをマーク　② ソースルート
@@ -102,7 +102,7 @@ SDK は、**プロジェクト（開いたフォルダ）ごと**の設定です
 3. ライブラリのダウンロード（右下の進み具合）が終わるまで待つ
 4. ソースのフォルダが青くなっていることを確認する
 
-<!-- 📷 SS: ../images/intellij/ij-01-04-open-maven-folder.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-01-04-open-maven-folder.png -->
 > 📷 **スクショ指定：`ij-01-04-open-maven-folder.png`**
 > - 画面：「ファイル → 開く」で database/step2-jdbc を選んでいるダイアログ
 > - 強調：① 選ぶフォルダ（pom.xml がある）

@@ -28,7 +28,7 @@ Vaadin で作った画面（[frontend/README.md](../frontend/README.md)）を動
 
 サブスクリプションがない人は、[pgAdmin で行う場合](03_データベースを用意する_GUI編.md#pgadmin-で行う場合)の手順で、`frontend/db/` の 2 つのファイルを順に実行します。
 
-<!-- 📷 SS: ../images/intellij/ij-07-01-users-table.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-07-01-users-table.png -->
 > 📷 **スクショ指定：`ij-07-01-users-table.png`**
 > - 画面：users テーブルのデータ
 > - 強調：① パスワードの列（ハッシュ値）
@@ -59,7 +59,7 @@ Vaadin で作った画面（[frontend/README.md](../frontend/README.md)）を動
 
 `pom.xml` はサンプルごとに別です。**別のサンプルを開いたら、そのサンプルの `pom.xml` で確認します。** `pom.xml` を書き換えたときは、**Maven** ツールウィンドウの**再読み込み**を押します。
 
-<!-- 📷 SS: ../images/intellij/ij-07-02-vaadin-run.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-07-02-vaadin-run.png -->
 > 📷 **スクショ指定：`ij-07-02-vaadin-run.png`**
 > - 画面：grades-vaadin を実行して Started が出た状態
 > - 強調：① 実行構成の名前　② ログの行

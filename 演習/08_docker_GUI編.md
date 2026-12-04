@@ -50,7 +50,7 @@
 | パスワード | `.env` の `POSTGRES_PASSWORD` |
 | データベース | `grades_db` |
 
-<!-- 📷 SS: ../images/intellij/ij-08-01-docker-datasource.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-08-01-docker-datasource.png -->
 > 📷 **スクショ指定：`ij-08-01-docker-datasource.png`**
 > - 画面：Docker の DB に接続する設定画面
 > - 強調：① ポート　② データベース grades_db

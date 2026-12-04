@@ -28,12 +28,12 @@
 
 6. もう一度 ▶ で実行する
 
-<!-- 📷 SS: ../images/intellij/ij-04-01-edit-configurations.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-04-01-edit-configurations.png -->
 > 📷 **スクショ指定：`ij-04-01-edit-configurations.png`**
 > - 画面：右上の実行構成のメニューを開いた状態
 > - 強調：① 実行構成の名前　② 構成の編集
 
-<!-- 📷 SS: ../images/intellij/ij-04-02-env-vars.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-04-02-env-vars.png -->
 > 📷 **スクショ指定：`ij-04-02-env-vars.png`**
 > - 画面：実行構成の編集画面で、環境変数の欄を表示した状態
 > - 強調：① オプションの変更　② 環境変数の欄
