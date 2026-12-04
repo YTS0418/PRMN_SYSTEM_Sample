@@ -48,7 +48,7 @@ IntelliJ IDEA の ▶ だけで実行できるので、Maven を別にインス�
 
 1. 右側の **Maven** を開き、**Lifecycle → compile** をダブルクリックする
 2. **Plugins → exec → exec:java** をダブルクリックする
-3. パスワードのエラーが出たら、Maven の実行構成に `DB_PASSWORD` を設定する（[演習 04 の 3 節](04_パスワードの渡し方_GUI編.md#3-maven-から実行する場合)）
+3. パスワードのエラーが出たら、Maven の実行構成に `DB_PASSWORD` を設定する（[演習 04 の 2 節](04_パスワードの渡し方_GUI編.md#2-maven-から実行する場合)）
 
 </details>
 
