@@ -8,7 +8,7 @@
 > 資料では考え方（なぜ・何を・どこに）を説明し、このリポジトリでは**どう書くか**を確認します。資料を読みながら、このリポジトリのコードを IDE で開いておくのがおすすめです。
 
 > [!IMPORTANT]
-> **はじめての人へ**：GitHub からクローンして動かすまでの手順は、[サンプルを IntelliJ IDEA にクローンして動かす](docs/IDEへのクローン手順.md)を見てください。
+> **はじめての人へ**：GitHub からクローンして動かすまでの手順は、[サンプルを IntelliJ IDEA にクローンする](docs/intellij/01_クローンとJDK.md)を見てください。
 
 <img src="docs/images/frontend/students.png" alt="frontend/ で動く、成績管理システムの学生一覧の画面（教員でログインした画面）" width="560">
 
@@ -42,6 +42,10 @@ flowchart LR
 
 > [!NOTE]
 > フォルダどうしは、**実行時には依存しません**。同じ成績管理システムを題材にしているため、Java のコードや SQL の一部は、**フォルダごとにコピー**を持っています（独立して動かすためです）。コピーの内容がずれていないかは、[`tools/check-db-copies.sh`](tools/check-db-copies.sh) で確認できます。
+
+### IntelliJ IDEA（GUI）で進める
+
+各フォルダの `README.md` は、コマンド（CUI）で進める手順です。IntelliJ IDEA の画面操作で進める人は、[`docs/intellij/`](docs/intellij/00_はじめに.md) を見てください。
 
 ### 共通の準備
 

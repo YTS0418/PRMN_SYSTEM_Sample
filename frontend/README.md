@@ -1,6 +1,6 @@
 # frontend — フロントエンド編（Vaadin）のサンプル
 
-[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md)
+[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md) ｜ [🖱 IntelliJ IDEA（GUI）で進める](../docs/intellij/06_frontend.md)
 
 資料：[フロントエンド編（Vaadin）](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md)。成績管理システムの画面を、**Vaadin 25（LTS）**で作った例です。ログイン（DB 認証・ロール）と、権限のテストを含みます。この README だけで、動かせます。
 
@@ -84,6 +84,9 @@
 
 ## データベースを用意する
 
+> [!NOTE]
+> IntelliJ IDEA の画面操作で行う手順もあります（[IntelliJ 版 02 章](../docs/intellij/02_データベースを用意する.md)）。
+
 PostgreSQL にデータベース `grades_db` を作り、テーブルとサンプルデータを入れます。**このフォルダ**（`frontend/`）で実行してください。
 
 ```bash
@@ -106,6 +109,9 @@ psql -U postgres -d grades_db -f db/02_seed.sql
 | macOS / Linux / Git Bash | `export DB_PASSWORD='あなたのパスワード'` |
 | Windows コマンドプロンプト | `set DB_PASSWORD=あなたのパスワード` |
 | Windows PowerShell | `$env:DB_PASSWORD = 'あなたのパスワード'` |
+
+> [!NOTE]
+> IntelliJ IDEA の ▶ で実行するときは、ターミナルで設定した値は届きません。実行構成で渡します（[IntelliJ 版 03 章](../docs/intellij/03_パスワードの渡し方.md)）。
 
 `DB_PASSWORD` の代わりに、環境変数 `DB_PASSWORD_FILE` でパスワードを書いたファイルの場所を渡すこともできます（Docker の secrets 用。[Docker 編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）。
 

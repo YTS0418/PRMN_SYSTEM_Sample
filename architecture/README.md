@@ -1,6 +1,6 @@
 # architecture — 4層アーキテクチャ編のサンプル
 
-[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：4層アーキテクチャ編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/00_はじめに.md)
+[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：4層アーキテクチャ編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/00_はじめに.md) ｜ [🖱 IntelliJ IDEA（GUI）で進める](../docs/intellij/05_architecture.md)
 
 資料：[4層アーキテクチャ編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/00_はじめに.md)。同じ成績管理システムを、4 層に分けて作った例です。この README だけで、動かせます。
 
@@ -64,9 +64,12 @@ java src/grades/Main.java
 
 > [!WARNING]
 > **Windows のコマンドプロンプトで、入力した日本語（学生の名前など）が文字化けするとき**：先に `chcp 65001` を実行してから `java` を実行してください（コンソールの文字コードを UTF-8 にします）。
-> **IntelliJ IDEA で、`Main.java` が読み取り専用（コーヒーのマーク）になって実行できないとき**：`step1-memory` の下の `src` を右クリックして、「ディレクトリをマーク」→「ソース ルート」を選びます。
+> **IntelliJ IDEA で、`Main.java` が読み取り専用（コーヒーのマーク）になって実行できないとき**：`step1-memory` の下の `src` を右クリックして、「ディレクトリをマーク」→「ソース ルート」を選びます（[IntelliJ 版 05 章](../docs/intellij/05_architecture.md)）。
 
 ## データベースを用意する（step3 の前に）
+
+> [!NOTE]
+> IntelliJ IDEA の画面操作で行う手順もあります（[IntelliJ 版 02 章](../docs/intellij/02_データベースを用意する.md)）。
 
 <img src="../docs/images/database/er-04-01-logical.svg" alt="成績管理のテーブル。departments、teachers、courses、students、enrollments の関係を表す ER 図" width="420">
 
@@ -112,6 +115,9 @@ psql -U postgres -d grades_db -f db/02_seed.sql
 | macOS / Linux / Git Bash | `export DB_PASSWORD='あなたのパスワード'` |
 | Windows コマンドプロンプト | `set DB_PASSWORD=あなたのパスワード` |
 | Windows PowerShell | `$env:DB_PASSWORD = 'あなたのパスワード'` |
+
+> [!NOTE]
+> IntelliJ IDEA の ▶ で実行するときは、ターミナルで設定した値は届きません。実行構成で渡します（[IntelliJ 版 03 章](../docs/intellij/03_パスワードの渡し方.md)）。
 
 > パスワードを `.env` などのファイルに書く場合は、Git に入れないでください（`.gitignore` に `.env` を入れてあります）。
 

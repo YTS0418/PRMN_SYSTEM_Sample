@@ -1,6 +1,6 @@
 # database — データベース編のサンプル
 
-[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：データベース編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/00_はじめに.md)
+[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：データベース編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/00_はじめに.md) ｜ [🖱 IntelliJ IDEA（GUI）で進める](../docs/intellij/04_database_step2-jdbc.md)
 
 資料：[データベース編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/00_はじめに.md)。テーブル定義とサンプルデータ（SQL）と、Java から PostgreSQL を使う例（JDBC）です。この README だけで、動かせます。
 
@@ -25,6 +25,9 @@
 | Maven | `step2-jdbc` で使う。IDE（IntelliJ IDEA など）で開いてもよい |
 
 ## データベースを用意する
+
+> [!NOTE]
+> IntelliJ IDEA の画面操作で行う手順もあります（[IntelliJ 版 02 章](../docs/intellij/02_データベースを用意する.md)）。
 
 PostgreSQL にデータベース `grades_db` を作り、テーブルとサンプルデータを入れます。**このフォルダ**（`database/`）で実行してください。SQL の書き方は、[データベース編 08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/08_SQL_DDL.md)・[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/09_SQL_基本操作.md)・[10 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/10_SQL_応用.md)にあります。
 
@@ -73,6 +76,9 @@ psql -U postgres -d grades_db -f db/02_seed.sql
 | macOS / Linux / Git Bash | `export DB_PASSWORD='あなたのパスワード'` |
 | Windows コマンドプロンプト | `set DB_PASSWORD=あなたのパスワード` |
 | Windows PowerShell | `$env:DB_PASSWORD = 'あなたのパスワード'` |
+
+> [!NOTE]
+> IntelliJ IDEA の ▶ で実行するときは、ターミナルで設定した値は届きません。実行構成で渡します（[IntelliJ 版 03 章](../docs/intellij/03_パスワードの渡し方.md)）。
 
 > パスワードを `.env` などのファイルに書く場合は、Git に入れないでください（`.gitignore` に `.env` を入れてあります）。
 

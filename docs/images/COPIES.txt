@@ -17,3 +17,5 @@ docs/images/architecture/dia-03-02-interface-before-after.svg	architecture/diagr
 docs/images/architecture/dia-06-01-sample-structure.svg	architecture/diagram/dia-06-01-sample-structure.svg
 docs/images/upstream/arch-00-01-grades-model.svg	architecture/diagram/arch-00-01-grades-model.svg
 docs/images/_common.iuml	frontend/diagram/_common.iuml
+docs/images/intellij/ij-02-01-welcome-clone.png	git/intellij/ij-02-01-welcome-clone.png
+docs/images/intellij/ij-02-02-clone-dialog.png	git/intellij/ij-02-02-clone-dialog.png

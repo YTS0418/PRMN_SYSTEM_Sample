@@ -202,6 +202,8 @@ JDK 25 と IDE がある人向けです。`docker compose up -d db` で DB だ�
 
 確かめること：`curl http://localhost:8080/students/1/transcript` が返る。
 
+IntelliJ IDEA の画面操作で進める手順は、[IntelliJ 版 07 章](../docs/intellij/07_docker_DBだけComposeで動かす.md)にあります。
+
 ### 演習 6：Compose の secrets で渡す（[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）
 
 ほかの演習のコンテナは、先に `down` します（8080 番ポートを使うため）。`secrets/` は Git に載りません。
