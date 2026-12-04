@@ -145,6 +145,22 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 > [!NOTE]
 > **CUI でいうと**：`./mvnw test`
 
+> [!IMPORTANT]
+> 結合テスト（`dataaccess/jdbc`）は、**Docker Desktop の起動**が必要です。**実行する前に**確認してください。Docker がない場合は、`domain` と `usecase` のフォルダを右クリックして実行します。
+
+### 実行前に Docker を確かめる
+
+1. Docker Desktop を起動し、起動が終わるまで待つ
+2. IDE の下の **ターミナル** で、次を実行する
+
+   ```bash
+   docker info
+   ```
+
+3. `Server:` の下に情報が表示されれば準備完了。`Cannot connect to the Docker daemon` と出たら、まだ起動していません
+
+### テストを実行する
+
 1. `src/test/java` を右クリック → **「すべてのテスト」を実行**
 2. 左下の結果に、緑のチェックが並べば成功
 
@@ -152,8 +168,6 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 > 📷 **スクショ指定：`ij-06-04-run-tests.png`**
 > - 画面：テストの実行結果
 > - 強調：① テストの一覧と緑のチェック
-
-結合テスト（`dataaccess/jdbc`）は、**Docker Desktop の起動**が必要です。Docker がない場合は、`domain` と `usecase` のフォルダを右クリックして実行します。
 
 > [!IMPORTANT]
 > ▶ での実行は IDE 自身の仕組みを使います。CI と同じ方法で確かめるときは、Maven ツールウィンドウの **Lifecycle → test** を使います（[開発環境・品質編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/03_Mavenでビルドする.md)）。
@@ -164,6 +178,7 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 |---|---|
 | ▶ が出ない | `architecture/step3-spring` を開いたか |
 | `DB_PASSWORD … が設定されていません` | [演習 04](04_パスワードの渡し方_GUI編.md) |
+| テストで `Docker が起動していないため…`、`Could not find a valid Docker environment`、`Can't get Docker image`、`docker.sock is not listening` | **Docker Desktop が起動していません**。起動して `docker info` で確かめ、もう一度実行する（3 節） |
 | `Port 8080 was already in use` | 前に実行したアプリを停止する |
 | 日本語の入力が文字化けする | ファイルエンコーディングとコンソールが UTF-8 か確認する |
 

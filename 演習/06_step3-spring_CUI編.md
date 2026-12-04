@@ -111,6 +111,8 @@ cd architecture/step3-spring
 
 > [!IMPORTANT]
 > 結合テストは、Docker の中で PostgreSQL を起動します。**Docker Desktop を起動してから**実行してください。手元の PostgreSQL、`grades_db`、環境変数 `DB_PASSWORD` は使いません。
+>
+> `docker info` がエラーにならないことを、先に確かめます。`Docker が起動していないため…` や `Could not find a valid Docker environment` と出たら、Docker Desktop が起動していません。
 
 | テストの場所（`src/test/java/grades/`） | 内容 | Docker | 対応する章 |
 |---|---|---|---|
