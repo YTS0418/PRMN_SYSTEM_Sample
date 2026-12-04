@@ -50,12 +50,12 @@ API の一覧と、状態コードの意味は、[architecture の README](../ar
 
 `pom.xml` はサンプルごとに別です。**別のサンプルを開いたら、そのサンプルの `pom.xml` で確認します。** `pom.xml` を書き換えたときは、**Maven** ツールウィンドウの**再読み込み**を押します。
 
-<!-- 📷 SS: ../images/intellij/ij-06-01-step3-source-roots.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-06-01-step3-source-roots.png -->
 > 📷 **スクショ指定：`ij-06-01-step3-source-roots.png`**
 > - 画面：step3-spring のプロジェクトツリー
 > - 強調：① 青い src/main/java　② 緑の src/test/java
 
-<!-- 📷 SS: ../images/intellij/ij-06-02-step3-started.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-06-02-step3-started.png -->
 > 📷 **スクショ指定：`ij-06-02-step3-started.png`**
 > - 画面：実行ウィンドウに Started 成績管理アプリ が出た状態
 > - 強調：① ログの行　② 停止ボタン
@@ -138,7 +138,7 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 
 2-2 の `GET` の ▶ を、もう一度押します。2025 年度の明細が 1 件増え、平均点が変わっていれば成功です（SQL を流した直後から進めた場合は、`71.75`）。Database ツールウィンドウで `enrollments` テーブルを開いても確認できます。
 
-<!-- 📷 SS: ../images/intellij/ij-06-03-http-client.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-06-03-http-client.png -->
 > 📷 **スクショ指定：`ij-06-03-http-client.png`**
 > - 画面：HTTP リクエストのファイルと、実行結果
 > - 強調：① リクエストの ▶　② ステータス（200、204）
@@ -178,7 +178,7 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 1. `src/test/java` を右クリック → **「すべてのテスト」を実行**
 2. 左下の結果に、緑のチェックが並べば成功
 
-<!-- 📷 SS: ../images/intellij/ij-06-04-run-tests.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-06-04-run-tests.png -->
 > 📷 **スクショ指定：`ij-06-04-run-tests.png`**
 > - 画面：テストの実行結果
 > - 強調：① テストの一覧と緑のチェック

@@ -47,7 +47,7 @@
 
 SDK が 25 かも確認します（[演習 01 の 2 節](01_準備_GUI編.md#2-jdk-25-を指定する)）。
 
-<!-- 📷 SS: ../images/intellij/ij-05-01-step2-opened.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-05-01-step2-opened.png -->
 > 📷 **スクショ指定：`ij-05-01-step2-opened.png`**
 > - 画面：step2-jdbc を開いたプロジェクトツリー
 > - 強調：① 青い src　② pom.xml
@@ -62,7 +62,7 @@ SDK が 25 かも確認します（[演習 01 の 2 節](01_準備_GUI編.md#2-j
 3. もう一度実行する
 4. 下の実行ウィンドウにメニューが出たら、クリックしてから番号を入力する
 
-<!-- 📷 SS: ../images/intellij/ij-05-02-run-main.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-05-02-run-main.png -->
 > 📷 **スクショ指定：`ij-05-02-run-main.png`**
 > - 画面：実行ウィンドウに成績管理のメニューが出た状態
 > - 強調：① ▶　② メニューと入力欄
@@ -86,7 +86,7 @@ IntelliJ IDEA の ▶ だけで実行できるので、Maven を別にインス�
 4. Database ツールウィンドウで `students` と `enrollments` を開き（開いていた場合は**更新**）、追加した行があることを確認する
 5. もう一度実行し、`3`（成績一覧を表示する）で、控えた学生 ID を入力して、成績が残っていることを確認する
 
-<!-- 📷 SS: ../images/intellij/ij-05-03-data-remains.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-05-03-data-remains.png -->
 > 📷 **スクショ指定：`ij-05-03-data-remains.png`**
 > - 画面：アプリを終了したあとの enrollments テーブル
 > - 強調：① 追加した行

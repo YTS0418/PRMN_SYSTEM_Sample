@@ -35,12 +35,12 @@
 3. 下に **ドライバーファイルのダウンロード** が出たら、押す
 4. **接続テスト** が成功したら、**OK**
 
-<!-- 📷 SS: ../images/intellij/ij-03-01-add-datasource.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-03-01-add-datasource.png -->
 > 📷 **スクショ指定：`ij-03-01-add-datasource.png`**
 > - 画面：Database ツールウィンドウの「＋ → データソース」のメニュー
 > - 強調：① ＋　② PostgreSQL
 
-<!-- 📷 SS: ../images/intellij/ij-03-02-datasource-settings.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-03-02-datasource-settings.png -->
 > 📷 **スクショ指定：`ij-03-02-datasource-settings.png`**
 > - 画面：データソースの設定画面（接続テストが成功した状態）
 > - 強調：① ホスト・ポート・ユーザー・データベース　② 接続テスト
@@ -60,7 +60,7 @@
 
 3. データソースの**プロパティ**を開き（右クリック → プロパティ）、**データベース**を `grades_db` に変えて、**OK**
 
-<!-- 📷 SS: ../images/intellij/ij-03-03-create-database.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-03-03-create-database.png -->
 > 📷 **スクショ指定：`ij-03-03-create-database.png`**
 > - 画面：クエリコンソールで CREATE DATABASE を実行したあと
 > - 強調：① SQL　② 実行ボタン　③ 成功のメッセージ
@@ -87,12 +87,12 @@
 2. 実行先を聞かれたら、手順 1・2 で作ったデータソースの **`grades_db` の `public`** を選んで実行する
 3. 同じように、`02_seed.sql` を実行する（**順番を守る**）
 
-<!-- 📷 SS: ../images/intellij/ij-03-04-run-sql-file.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-03-04-run-sql-file.png -->
 > 📷 **スクショ指定：`ij-03-04-run-sql-file.png`**
 > - 画面：01_schema.sql を右クリックして実行を選ぶところ
 > - 強調：① ファイル　② 実行
 
-<!-- 📷 SS: ../images/intellij/ij-03-05-sql-target.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-03-05-sql-target.png -->
 > 📷 **スクショ指定：`ij-03-05-sql-target.png`**
 > - 画面：SQL の実行先（データソースとスキーマ）を選ぶ画面
 > - 強調：① grades_db の public　② 実行ボタン
@@ -106,12 +106,12 @@
 2. `grades_db → public → テーブル` を開く
 3. `students` を**ダブルクリック**すると、データが表で表示される
 
-<!-- 📷 SS: ../images/intellij/ij-03-06-table-tree.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-03-06-table-tree.png -->
 > 📷 **スクショ指定：`ij-03-06-table-tree.png`**
 > - 画面：Database ツールウィンドウでテーブル一覧を開いた状態
 > - 強調：① 更新　② grades_db → public → テーブル
 
-<!-- 📷 SS: ../images/intellij/ij-03-07-table-data.png -->
+<!-- 📷 SS: ../docs/images/intellij/ij-03-07-table-data.png -->
 > 📷 **スクショ指定：`ij-03-07-table-data.png`**
 > - 画面：students テーブルのデータを表示した画面
 > - 強調：① テーブル名　② データの表
