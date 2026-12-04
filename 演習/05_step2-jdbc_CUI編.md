@@ -20,6 +20,8 @@ cd database/step2-jdbc
 mvn compile exec:java
 ```
 
+`mvn` は、**今いるフォルダの `pom.xml`**（ここでは `database/step2-jdbc/pom.xml`）を使います。`pom.xml` はサンプルごとに別なので、必ず `cd` してから実行してください。`there is no POM in this directory` というエラーが出たら、今いるフォルダを確認します。
+
 <details>
 <summary>コマンドの意味を見る</summary>
 

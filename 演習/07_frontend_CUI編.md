@@ -31,6 +31,8 @@ cd frontend/grades-vaadin
 ./mvnw spring-boot:run          # Windows のコマンドプロンプトでは  mvnw.cmd spring-boot:run
 ```
 
+`./mvnw` は、**今いるフォルダの `pom.xml`**（ここでは `frontend/grades-vaadin/pom.xml`）を使います。`pom.xml` はサンプルごとに別なので、必ず `cd` してから実行してください。`there is no POM in this directory` というエラーが出たら、今いるフォルダを確認します。
+
 ログに `Started 成績管理アプリ` と出たら、ブラウザで <http://localhost:8080> を開きます（止めるときは `Ctrl+C`）。初回は、画面用の部品の準備に時間がかかります。
 
 ## 2. ログインして確かめる

@@ -19,10 +19,22 @@ API の一覧と、状態コードの意味は、[architecture の README](../ar
 > **CUI でいうと**：`cd architecture/step3-spring` → `./mvnw spring-boot:run`
 
 1. **ファイル → 開く** で `architecture/step3-spring` を選び、新しいウィンドウで開く
-2. ライブラリの読み込みが終わったら、`src/main/java` が**青**、`src/test/java` が**緑**になっていることを確認する
+2. ライブラリの読み込みが終わったら、`pom.xml` が読み込まれたことを確認し（表示されないときは、下の [`pom.xml` を指定する](#pomxml-を指定する)）、`src/main/java` が**青**、`src/test/java` が**緑**になっていることを確認する
 3. `src/main/java/grades/成績管理アプリ.java` を開き、▶ を押す
 4. 実行構成に `DB_PASSWORD` を設定して（[演習 04](04_パスワードの渡し方_GUI編.md)）、もう一度実行する
 5. ログに `Started 成績管理アプリ` と出れば成功。止めるときは、■（停止）を押す
+
+### `pom.xml` を指定する
+
+このサンプルが使う `pom.xml` は **`architecture/step3-spring/pom.xml`** です。フォルダを開くと、通常は自動で読み込まれます。右側に **Maven** ツールウィンドウがあり、このプロジェクトが表示されていれば完了です。
+
+表示されないときは、次の手順で指定します。
+
+1. 左のファイル一覧で、`pom.xml` を右クリックする
+2. **Maven プロジェクトとして追加** を選ぶ
+3. 右下の読み込みが終わるまで待つ
+
+`pom.xml` はサンプルごとに別です。**別のサンプルを開いたら、そのサンプルの `pom.xml` で確認します。** `pom.xml` を書き換えたときは、**Maven** ツールウィンドウの**再読み込み**を押します。
 
 <!-- 📷 SS: ../images/intellij/ij-06-01-step3-source-roots.png -->
 > 📷 **スクショ指定：`ij-06-01-step3-source-roots.png`**

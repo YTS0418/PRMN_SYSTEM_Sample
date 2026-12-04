@@ -22,6 +22,8 @@ cd architecture/step3-spring
 ./mvnw spring-boot:run          # Windows のコマンドプロンプトでは  mvnw.cmd spring-boot:run
 ```
 
+`./mvnw` は、**今いるフォルダの `pom.xml`**（ここでは `architecture/step3-spring/pom.xml`）を使います。`pom.xml` はサンプルごとに別なので、必ず `cd` してから実行してください。`there is no POM in this directory` というエラーが出たら、今いるフォルダを確認します。
+
 <details>
 <summary>コマンドの意味を見る</summary>
 

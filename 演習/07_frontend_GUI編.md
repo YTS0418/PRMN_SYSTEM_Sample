@@ -29,12 +29,24 @@ Database ツールウィンドウで、`users` テーブルがあることを確
 > **CUI でいうと**：`cd frontend/grades-vaadin` → `./mvnw spring-boot:run`
 
 1. **ファイル → 開く** で `frontend/grades-vaadin` を選び、新しいウィンドウで開く
-2. `src/main/java` が青、`src/test/java` が緑になっていることを確認する（ソースルート）
+2. `pom.xml` が読み込まれたことを確認する（表示されないときは、下の [`pom.xml` を指定する](#pomxml-を指定する)）。そのうえで、`src/main/java` が青、`src/test/java` が緑になっていることを確認する（ソースルート）
 3. `src/main/java/grades/成績管理アプリ.java` の ▶ を押す
 4. 実行構成に `DB_PASSWORD` を設定して（[演習 04](04_パスワードの渡し方_GUI編.md)）、もう一度実行する
 5. `Started 成績管理アプリ` と出たら、ブラウザで <http://localhost:8080> を開く
 
 初回は、画面用の部品のダウンロードに時間がかかります（インターネット接続が必要です）。
+
+### `pom.xml` を指定する
+
+このサンプルが使う `pom.xml` は **`frontend/grades-vaadin/pom.xml`** です。フォルダを開くと、通常は自動で読み込まれます。右側に **Maven** ツールウィンドウがあり、このプロジェクトが表示されていれば完了です。
+
+表示されないときは、次の手順で指定します。
+
+1. 左のファイル一覧で、`pom.xml` を右クリックする
+2. **Maven プロジェクトとして追加** を選ぶ
+3. 右下の読み込みが終わるまで待つ
+
+`pom.xml` はサンプルごとに別です。**別のサンプルを開いたら、そのサンプルの `pom.xml` で確認します。** `pom.xml` を書き換えたときは、**Maven** ツールウィンドウの**再読み込み**を押します。
 
 <!-- 📷 SS: ../images/intellij/ij-07-02-vaadin-run.png -->
 > 📷 **スクショ指定：`ij-07-02-vaadin-run.png`**
