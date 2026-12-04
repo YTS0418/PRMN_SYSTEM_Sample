@@ -5,6 +5,7 @@ import grades.domain.学生リポジトリ;
 import grades.domain.履修;
 import grades.domain.履修リポジトリ;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -22,6 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * 本物の PostgreSQL を使う結合テスト（開発環境・品質編 07 章）。
  * 実行するには、Docker Desktop を起動しておく。手元の grades_db は使わない。
  */
+@ExtendWith(Dockerの確認.class)   // 最初に動かすため、@SpringBootTest より上に書く
 @SpringBootTest
 @Testcontainers
 @Transactional   // テストが 1 件終わるたびに、ロールバックして元に戻す
