@@ -22,9 +22,26 @@
 | Maven | 不要（同梱の `mvnw` を使う） |
 | インターネット接続 | 初回の起動で、Vaadin が、画面用の部品をダウンロードする（時間がかかる） |
 
+## 0. データベースを用意する
+
+**リポジトリのルート**（`PRMN_SYSTEM_Sample`）で、次を順に実行します。PostgreSQL は起動しておきます。`grades_db` をまだ作っていない場合は、先に `psql -U postgres -c "CREATE DATABASE grades_db"` を実行します。
+
+```bash
+cd frontend
+psql -U postgres -d grades_db -f db/01_schema.sql
+psql -U postgres -d grades_db -f db/02_seed.sql
+psql -U postgres -d grades_db -c "\dt"
+cd ..
+```
+
+最後の `\dt` で、`users` を含む 6 つの表が表示されれば準備完了です。`psql` のたびに、`postgres` のパスワードを聞かれます。エラーが出たときは、[演習 03](03_データベースを用意する_CUI編.md) を見てください。
+
+> [!WARNING]
+> `01_schema.sql` は、テーブルを**消してから作り直します**。前の演習で登録したデータは消えます。
+
 ## 1. 動かす
 
-リポジトリのルートで実行します。先に、[演習 03](03_データベースを用意する_CUI編.md) で `frontend/` の SQL を流し、[演習 04](04_パスワードの渡し方_CUI編.md) の `DB_PASSWORD` を設定してください。
+リポジトリのルートで実行します。先に、[演習 04](04_パスワードの渡し方_CUI編.md) の `DB_PASSWORD` を設定してください。
 
 ```bash
 cd frontend/grades-vaadin
@@ -37,9 +54,16 @@ cd frontend/grades-vaadin
 
 ## 2. ログインして確かめる
 
-[ログインできるユーザー](../frontend/README.md#ログインできるユーザー開発講義用の仮のもの)でログインして、[「確かめてみよう（権限）」](../frontend/README.md#確かめてみよう権限)を試します。
+1. `teacher01`（パスワード `grades-sample`）でログインする
+2. 学生一覧が表示されたら、行を選んで、その学生の成績一覧を見る
+3. 右上の **ログアウト** を押し、`student01`（パスワードは同じ）でログインする
+4. アドレス欄を <http://localhost:8080/students/2/transcript> に変える。「この成績は表示できません」と出れば、権限の確認が働いています
+
+このユーザーは、開発・講義用の仮のものです。ほかのユーザーと確かめ方は、[README の一覧](../frontend/README.md#ログインできるユーザー開発講義用の仮のもの)と[「確かめてみよう（権限）」](../frontend/README.md#確かめてみよう権限)にあります。
 
 ## 3. テスト
+
+起動したアプリは、`Ctrl+C` で止めておきます。3・4 節のコマンドは、リポジトリのルートからの場合です。すでに `frontend/grades-vaadin` にいるときは、`cd` の行は不要です。
 
 ```bash
 cd frontend/grades-vaadin

@@ -13,14 +13,14 @@
 > **動作確認は、Windows（PowerShell）で行いました**（レビューでの確認）。macOS では、下の Docker 演習 1〜4 のコマンドを確かめています（pgAdmin の画面操作と Vaadin 版は除く）。Linux では、まだ確かめていません。手順や設定が合わないところがあれば、教えてください。
 
 > [!NOTE]
-> このフォルダは、**ほかのフォルダのファイルを参照します**（アプリは `architecture/step3-spring/` や `frontend/grades-vaadin/`、初期データの SQL は `database/db/` や `frontend/db/`）。ほかのフォルダは、そのままにして、このフォルダだけを持ち出しても動きません。
+> `docker/` フォルダは、**ほかのフォルダのファイルを参照します**（アプリは `architecture/step3-spring/` や `frontend/grades-vaadin/`、初期データの SQL は `database/db/` や `frontend/db/`）。ほかのフォルダは、そのままにして、`docker/` フォルダだけを持ち出しても動きません。
 
 ## clone して自分の環境で動かす
 
 GitHub にあるこのリポジトリを、自分のパソコンに**clone**（丸ごとコピー）して動かします。必要なのは Git と Docker Desktop です（Git の準備は[Git 編 00 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Git/00_Git導入・初期設定.md)）。
 
 1. Docker Desktop を起動して、**Engine running** になるまで待つ
-2. ターミナルで、作業用のフォルダに移動して clone する
+2. ターミナルで、作業用のフォルダに移動して clone する（[演習 01](01_準備_CUI編.md) で clone 済みなら、clone はせず、リポジトリのルートで `cd docker` だけを実行する）
 
    ```bash
    git clone https://github.com/YTS0418/PRMN_SYSTEM_Sample.git
@@ -186,9 +186,18 @@ docker compose -f compose.yaml -f compose.app.yaml down
 
 ### Docker 演習 5：DB だけ Compose、アプリは IDE（[07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/07_チーム開発での使い方.md)）
 
-JDK 25 と IDE がある人向けです。`docker compose up -d db` で DB だけを起動し、IDE で `architecture/step3-spring` を開いて、環境変数 `DB_PASSWORD` に `.env` の `POSTGRES_PASSWORD` と同じ値を設定してから、`成績管理アプリ` を実行します。
+JDK 25 がある人向けです。アプリのコンテナが動いている場合は、先に `down` します。DB だけを起動し、アプリはパソコンで動かします。
 
-確かめること：`curl http://localhost:8080/students/1/transcript` が返る。
+```bash
+docker compose up -d db
+cd ../architecture/step3-spring
+export DB_PASSWORD='.env の POSTGRES_PASSWORD と同じ値'   # 書き方は演習 04
+./mvnw spring-boot:run
+```
+
+IDE で動かす場合は、[GUI編](08_docker_GUI編.md#3-アプリを-ide-で動かす)の手順を使います。確かめ終わったら `Ctrl+C` で止め、`cd ../../docker` で戻ります。
+
+確かめること：別のターミナルで `curl http://localhost:8080/students/1/transcript` を実行して、成績が返る。
 
 ### Docker 演習 6：Compose の secrets で渡す（[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）
 

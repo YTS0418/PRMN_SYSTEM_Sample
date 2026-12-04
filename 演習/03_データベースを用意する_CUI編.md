@@ -26,7 +26,13 @@ flowchart LR
     A["データベースを作る<br>CREATE DATABASE"] --> B["テーブルを作る<br>01_schema.sql"] --> C["サンプルデータを入れる<br>02_seed.sql"]
 ```
 
-PostgreSQL にデータベース `grades_db` を作り、テーブルとサンプルデータを入れます。**動かすサンプルのフォルダ**（上の表）で実行してください。テーブルの作り方と SQL の基本は、[データベース編 08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/08_SQL_DDL.md)・[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/09_SQL_基本操作.md)にあります。
+PostgreSQL にデータベース `grades_db` を作り、テーブルとサンプルデータを入れます。PostgreSQL を起動してから、まず**リポジトリのルート**（`PRMN_SYSTEM_Sample`）で、**動かすサンプルのフォルダ**（上の表）に移動します。次は、演習 05 の場合です。
+
+```bash
+cd database          # 演習 06 は cd architecture、演習 07 は cd frontend
+```
+
+続けて、次の 3 行を実行します。テーブルの作り方と SQL の基本は、[データベース編 08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/08_SQL_DDL.md)・[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/09_SQL_基本操作.md)にあります。
 
 ```bash
 psql -U postgres -c "CREATE DATABASE grades_db"
@@ -47,6 +53,15 @@ psql -U postgres -d grades_db -f db/02_seed.sql
 | `-f ファイル` | **ファイルに書かれた SQL** を上から順に実行して終了する（file） | `db/01_schema.sql`（テーブルを作る）、`db/02_seed.sql`（サンプルデータを入れる） |
 
 </details>
+
+終わったら、テーブルができたことを確かめて、ルートに戻ります。
+
+```bash
+psql -U postgres -d grades_db -c "\dt"      # 5 つの表（frontend の場合は users を含む 6 つ）
+cd ..
+```
+
+`database "grades_db" already exists` と出た場合は、すでに作ってあるので、そのまま次の行に進みます。
 
 - 1 行目に `-d` がないのは、`grades_db` を**これから作る**ので、まだ接続できないためです。
 - `-f` のパスは、今いるフォルダから見た場所です。そのため、サンプルのフォルダに `cd` してから実行します。
