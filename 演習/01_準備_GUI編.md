@@ -36,7 +36,7 @@ GitHub のサンプルを自分のパソコンにコピー（**クローン**）
    https://github.com/YTS0418/PRMN_SYSTEM_Sample.git
    ```
 
-3. **ディレクトリ**（保存先）を選ぶ。OneDrive や iCloud などの同期フォルダは避ける
+3. **ディレクトリ**（保存先）を選ぶ。OneDrive や iCloud などの同期フォルダは避ける。**日本語を含まない場所**にする（演習 08 の Docker のビルドが失敗することがあるため。[対処](08_docker_CUI編.md#additional-privileges-requested-と出るmacos)）
 4. **クローン** を押す
 5. プロジェクトを信頼するか聞かれたら、URL が上のものと同じことを確認して、信頼する
 

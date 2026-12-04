@@ -23,6 +23,9 @@
 
 GitHub にあるこのリポジトリを、自分のパソコンに**clone**（丸ごとコピー）します。保存先には、OneDrive や iCloud などの同期フォルダを避けます。
 
+> [!IMPORTANT]
+> **日本語を含まない場所**に clone してください（例：ホームの下の `dev` フォルダ）。パスに日本語があると、演習 08 の Docker のビルドが失敗することがあります（[対処](08_docker_CUI編.md#additional-privileges-requested-と出るmacos)）。
+
 ```bash
 git clone https://github.com/YTS0418/PRMN_SYSTEM_Sample.git
 cd PRMN_SYSTEM_Sample

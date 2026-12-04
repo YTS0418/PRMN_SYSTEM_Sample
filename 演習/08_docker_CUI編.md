@@ -271,6 +271,7 @@ flowchart LR
 
 | ミス | 原因・対処 |
 |---|---|
+| `additional privileges requested: pass "--allow=fs.read=…"`（ビルド中） | クローンした場所のパスに日本語が含まれている（[下の対処](#additional-privileges-requested-と出るmacos)） |
 | `.env に POSTGRES_PASSWORD を設定してください` と出る | `.env` が無い、または値が空。`.env.example` から作って、値を入れる |
 | 5432 番ポートが使用中（`port is already allocated`） | このパソコンに入れた PostgreSQL が動いている。停止するか、`.env` に `DB_PORT=5433` と書いて、`docker compose up -d` をやり直す。psql などは `5433` 番に、IDE のアプリは `SPRING_DATASOURCE_URL` で `localhost:5433` につなぐ |
 | `no such service: app` | `-f compose.yaml -f compose.app.yaml` を付け忘れた（`ps`・`logs`・`down` にも必要） |
@@ -283,6 +284,29 @@ flowchart LR
 | `localhost` のまま接続して失敗する（アプリのログ） | コンテナの中の `localhost` は、そのコンテナ自身。環境変数 `SPRING_DATASOURCE_URL` で、`db` を指しているか確認する |
 | SQL を直したのに、反映されない | 初期化は初回だけ。`docker compose down -v` で作り直す |
 | `./mvnw: not found`（ビルド中） | `mvnw` の改行コードが CRLF になっている。各アプリの `.gitattributes` で LF に固定しているので、clone し直す |
+
+### `additional privileges requested` と出る（macOS）
+
+パスに日本語があると、同じ見た目でも文字コードの形が 2 通りあります（例：「プ」が 1 文字の場合と、「フ」＋半濁点の 2 文字の場合）。2 文字の形で `docker/` に移動していると、このエラーが出ることを確認しています。Finder からのドラッグや Tab 補完で移動すると、そうなることがあります。コードや `compose.yaml` の誤りではありません。
+
+次のどれかで直します。上から順におすすめです。
+
+1. **日本語を含まない場所**（例：`~/dev/PRMN_SYSTEM_Sample`）に clone し直す。`.env` は作り直す
+2. `docker/` にいる状態で、現在地を 1 文字の形に直してから、もう一度実行する
+
+   ```bash
+   cd "$(pwd | python3 -c 'import sys,unicodedata;print(unicodedata.normalize("NFC",sys.stdin.read().strip()))')"
+   docker compose -f compose.yaml -f compose.app.yaml up -d --build
+   ```
+
+3. Python がない場合は、コマンドの前に `BUILDX_BAKE_ENTITLEMENTS_FS=0` を付ける
+
+   ```bash
+   BUILDX_BAKE_ENTITLEMENTS_FS=0 docker compose -f compose.yaml -f compose.app.yaml up -d --build
+   ```
+
+> [!CAUTION]
+> 3 は、**ビルドが読むファイルの許可確認を無効にします**。このリポジトリのように、中身を信頼できる場合だけ、そのコマンドに付けて使います。`export` などで、常に有効にしないでください。
 
 ---
 
