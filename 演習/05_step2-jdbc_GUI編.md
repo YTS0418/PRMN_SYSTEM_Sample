@@ -9,7 +9,9 @@
 |---|---|---|
 | `database/step2-jdbc` | データベース編 12 章 | 03（`database/db`）、04 |
 
-保存先が PostgreSQL の版（[database/README.md](../database/README.md)）を動かします。## 0. データベースを用意する
+保存先が PostgreSQL の版（[database/README.md](../database/README.md)）を動かします。
+
+## 0. データベースを用意する
 
 使う SQL は **`database/db/`** です。**リポジトリ全体を開いたウィンドウ**で行います（サンプルのフォルダだけを開いたウィンドウには、`db/` が表示されません）。
 

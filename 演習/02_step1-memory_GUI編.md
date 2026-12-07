@@ -30,9 +30,9 @@
 > [!NOTE]
 > **CUI でいうと**：`grep -rl "import grades.dataaccess" architecture/step1-memory/src`
 
-1. `src` を右クリック → **ファイルで検索**
-2. `import grades.dataaccess` を検索し、見つかるのが `Main.java` と `dataaccess` の中だけであることを確認する
-3. `domain` フォルダで `import` を検索し、`java.util` と `grades.domain` 以外がないことを確認する
+1. `src` を右クリック → **複数ファイル内検索...**
+2. `import grades.dataaccess` を検索し、見つかるのが `Main.java` の中だけであることを確認する
+3. `domain` フォルダで `import` を検索し、`java.util` 以外がないことを確認する
 
 ## 困ったとき
 
