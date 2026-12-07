@@ -22,6 +22,9 @@
 > **CUI でいうと**：`psql -U postgres`
 
 1. 右側の **Database** を開き、**＋ → データソース → PostgreSQL** を選ぶ
+
+![Database ツールウィンドウのメニュー](../docs/images/intellij/ij-03-01-add-datasource.png)
+
 2. 次の値を入れる
 
    | 項目 | 値 |
@@ -35,12 +38,8 @@
 3. 下に **ドライバーファイルのダウンロード** が出たら、押す
 4. **接続テスト** が成功したら、**OK**
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-01-add-datasource.png -->
-> 📷 **スクショ指定：`ij-03-01-add-datasource.png`**
-> - 画面：Database ツールウィンドウの「＋ → データソース」のメニュー
-> - 強調：① ＋　② PostgreSQL
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-02-datasource-settings.png -->
+
 > 📷 **スクショ指定：`ij-03-02-datasource-settings.png`**
 > - 画面：データソースの設定画面（接続テストが成功した状態）
 > - 強調：① ホスト・ポート・ユーザー・データベース　② 接続テスト
