@@ -76,13 +76,11 @@
 > `01_schema.sql` は、学習用に**テーブルを先に全部消してから作り直します**。大事なデータが入っている `grades_db` には流さないでください。やり直したいときは、`01_schema.sql` → `02_seed.sql` の順に流し直します。
 
 1. 左のファイル一覧で `01_schema.sql` を右クリック → **実行**
+
+![01_schema.sql を右クリックして実行を選ぶところ](../docs/images/intellij/ij-03-04-run-sql-file.png)
+
 2. 実行先を聞かれたら、手順 1・2 で作ったデータソースの **`grades_db` の `public`** を選んで実行する
 3. 同じように、`02_seed.sql` を実行する（**順番を守る**）
-
-<!-- 📷 SS: ../docs/images/intellij/ij-03-04-run-sql-file.png -->
-> 📷 **スクショ指定：`ij-03-04-run-sql-file.png`**
-> - 画面：01_schema.sql を右クリックして実行を選ぶところ
-> - 強調：① ファイル　② 実行
 
 <!-- 📷 SS: ../docs/images/intellij/ij-03-05-sql-target.png -->
 > 📷 **スクショ指定：`ij-03-05-sql-target.png`**
