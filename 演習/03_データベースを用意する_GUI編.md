@@ -53,12 +53,9 @@
    CREATE DATABASE grades_db;
    ```
 
-3. データソースの**プロパティ**を開き（右クリック → プロパティ）、**データベース**を `grades_db` に変えて、**OK**
+![クエリコンソール画面](../docs/images/intellij/ij-03-03-create-database.png)
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-03-create-database.png -->
-> 📷 **スクショ指定：`ij-03-03-create-database.png`**
-> - 画面：クエリコンソールで CREATE DATABASE を実行したあと
-> - 強調：① SQL　② 実行ボタン　③ 成功のメッセージ
+3. データソースの**プロパティ**を開き（右クリック → プロパティ）、**データベース**を `grades_db` に変えて、**OK**
 
 `already exists` と出た場合は、すでに作ってあります。手順 3 に進んでください。
 
