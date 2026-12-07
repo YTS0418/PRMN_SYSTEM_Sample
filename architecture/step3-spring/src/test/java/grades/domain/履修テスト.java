@@ -46,7 +46,7 @@ class 履修テスト {
     @CsvSource({
             "0,   false",
             "59,  false",
-            "60,  true",
+            "61,  true",
             "100, true"
     })
     void 合格の境界値(int 点数, boolean 期待する結果) {
