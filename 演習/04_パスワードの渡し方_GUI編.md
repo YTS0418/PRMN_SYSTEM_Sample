@@ -28,16 +28,9 @@
 
 6. もう一度 ▶ で実行する
 
-<!-- 📷 SS: ../docs/images/intellij/ij-04-01-edit-configurations.png -->
-> 📷 **スクショ指定：`ij-04-01-edit-configurations.png`**
-> - 画面：右上の実行構成のメニューを開いた状態
-> - 強調：① 実行構成の名前　② 構成の編集
+![実行構成選択画面](../docs/images/intellij/ij-04-01-edit-configurations.png)
 
-<!-- 📷 SS: ../docs/images/intellij/ij-04-02-env-vars.png -->
-> 📷 **スクショ指定：`ij-04-02-env-vars.png`**
-> - 画面：実行構成の編集画面で、環境変数の欄を表示した状態
-> - 強調：① オプションの変更　② 環境変数の欄
-> - 撮影前の準備：値は伏せるか、撮影用の仮の値を塗りつぶす
+![環境変数設定画面](../docs/images/intellij/ij-04-02-env-vars.png)
 
 値を `'` や `"` で囲む必要はありません。入力欄の右のアイコンを押すと、名前と値を表で入力できます。パスワードに `;` が含まれる場合は、表で入力してください。
 
