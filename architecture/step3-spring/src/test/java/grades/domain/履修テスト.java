@@ -22,6 +22,7 @@ class 履修テスト {
 
     @Test
     void 点数が59点なら不合格() {
+        org.junit.jupiter.api.Assertions.assertEquals(1, 2);
         履修 対象 = new 履修(1, 1, 2025, 59);
 
         assertThat(対象.合格している()).isFalse();
