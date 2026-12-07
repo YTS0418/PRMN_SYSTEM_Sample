@@ -82,10 +82,7 @@
 2. 実行先を聞かれたら、手順 1・2 で作ったデータソースの **`grades_db` の `public`** を選んで実行する
 3. 同じように、`02_seed.sql` を実行する（**順番を守る**）
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-05-sql-target.png -->
-> 📷 **スクショ指定：`ij-03-05-sql-target.png`**
-> - 画面：SQL の実行先（データソースとスキーマ）を選ぶ画面
-> - 強調：① grades_db の public　② 実行ボタン
+![SQL の実行先を選ぶ画面](../docs/images/intellij/ij-03-05-sql-targe.png)
 
 > [!NOTE]
 > CUI編の README にある、Windows の `PGCLIENTENCODING`（文字化け）の対処は、IDE から実行する場合は不要です。ファイルのエンコーディングが UTF-8 であることだけ確認してください。
