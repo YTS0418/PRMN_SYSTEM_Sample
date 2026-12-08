@@ -34,9 +34,14 @@ API の一覧と、状態コードの意味は、[architecture の README](../ar
 
 1. **ファイル → 開く** で `architecture/step3-spring` を選び、新しいウィンドウで開く
 2. ライブラリの読み込みが終わったら、`pom.xml` が読み込まれたことを確認し（表示されないときは、下の [`pom.xml` を指定する](#pomxml-を指定する)）、`src/main/java` が**青**、`src/test/java` が**緑**になっていることを確認する
+
+![step3-spring のプロジェクトツリー](../docs/images/intellij/ij-06-01-step3-source-roots.png)
+
 3. `src/main/java/grades/成績管理アプリ.java` を開き、▶ を押す
 4. 実行構成に `DB_PASSWORD` を設定して（[演習 04](04_パスワードの渡し方_GUI編.md)）、もう一度実行する
 5. ログに `Started 成績管理アプリ` と出れば成功。止めるときは、■（停止）を押す
+
+![実行ウィンドウに Started 成績管理アプリ が出た状態](../docs/images/intellij/ij-06-02-step3-started.png)
 
 ### `pom.xml` を指定する
 
@@ -49,10 +54,6 @@ API の一覧と、状態コードの意味は、[architecture の README](../ar
 3. 右下の読み込みが終わるまで待つ
 
 `pom.xml` はサンプルごとに別です。**別のサンプルを開いたら、そのサンプルの `pom.xml` で確認します。** `pom.xml` を書き換えたときは、**Maven** ツールウィンドウの**再読み込み**を押します。
-
-![step3-spring のプロジェクトツリー](../docs/images/intellij/ij-06-01-step3-source-roots.png)
-
-![実行ウィンドウに Started 成績管理アプリ が出た状態](../docs/images/intellij/ij-06-02-step3-started.png)
 
 ## 2. API を試す
 
@@ -91,6 +92,8 @@ IntelliJ IDEA の **HTTP クライアント**を使います。
 3. 下に開く結果で、次の 2 つを確認する
    - 1 行目の近くに `200` と表示されている
    - JSON に `"studentName": "Taro"` があり、`lines`（成績の明細）と `average`（平均点）が続いている
+
+   ![HTTP リクエストのファイルと実行結果](../docs/images/intellij/ij-06-03-http-client.png)
 
 [演習 03](03_データベースを用意する_GUI編.md) の SQL を流した直後なら、明細は 3 件、平均点は `69.0` です。
 
@@ -131,8 +134,6 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 ### 2-5. 登録できたことを確かめる
 
 2-2 の `GET` の ▶ を、もう一度押します。2025 年度の明細が 1 件増え、平均点が変わっていれば成功です（SQL を流した直後から進めた場合は、`71.75`）。Database ツールウィンドウで `enrollments` テーブルを開いても確認できます。
-
-![HTTP リクエストのファイルと実行結果](../docs/images/intellij/ij-06-03-http-client.png)
 
 ### 2-6. エラーと上書きを確かめる
 
