@@ -50,15 +50,9 @@ API の一覧と、状態コードの意味は、[architecture の README](../ar
 
 `pom.xml` はサンプルごとに別です。**別のサンプルを開いたら、そのサンプルの `pom.xml` で確認します。** `pom.xml` を書き換えたときは、**Maven** ツールウィンドウの**再読み込み**を押します。
 
-<!-- 📷 SS: ../docs/images/intellij/ij-06-01-step3-source-roots.png -->
-> 📷 **スクショ指定：`ij-06-01-step3-source-roots.png`**
-> - 画面：step3-spring のプロジェクトツリー
-> - 強調：① 青い src/main/java　② 緑の src/test/java
+![step3-spring のプロジェクトツリー](../docs/images/intellij/ij-06-01-step3-source-roots.png)
 
-<!-- 📷 SS: ../docs/images/intellij/ij-06-02-step3-started.png -->
-> 📷 **スクショ指定：`ij-06-02-step3-started.png`**
-> - 画面：実行ウィンドウに Started 成績管理アプリ が出た状態
-> - 強調：① ログの行　② 停止ボタン
+![実行ウィンドウに Started 成績管理アプリ が出た状態](../docs/images/intellij/ij-06-02-step3-started.png)
 
 ## 2. API を試す
 
@@ -138,11 +132,7 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 
 2-2 の `GET` の ▶ を、もう一度押します。2025 年度の明細が 1 件増え、平均点が変わっていれば成功です（SQL を流した直後から進めた場合は、`71.75`）。Database ツールウィンドウで `enrollments` テーブルを開いても確認できます。
 
-<!-- 📷 SS: ../docs/images/intellij/ij-06-03-http-client.png -->
-> 📷 **スクショ指定：`ij-06-03-http-client.png`**
-> - 画面：HTTP リクエストのファイルと、実行結果
-> - 強調：① リクエストの ▶　② ステータス（200、204）
-> - 撮影前の準備：step3-spring を起動しておく
+![HTTP リクエストのファイルと実行結果](../docs/images/intellij/ij-06-03-http-client.png)
 
 ### 2-6. エラーと上書きを確かめる
 
@@ -178,10 +168,7 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 1. `src/test/java` を右クリック → **「すべてのテスト」を実行**
 2. 左下の結果に、緑のチェックが並べば成功
 
-<!-- 📷 SS: ../docs/images/intellij/ij-06-04-run-tests.png -->
-> 📷 **スクショ指定：`ij-06-04-run-tests.png`**
-> - 画面：テストの実行結果
-> - 強調：① テストの一覧と緑のチェック
+![テストの実行結果](../docs/images/intellij/ij-06-04-run-tests.png)
 
 > [!IMPORTANT]
 > ▶ での実行は IDE 自身の仕組みを使います。CI と同じ方法で確かめるときは、Maven ツールウィンドウの **Lifecycle → test** を使います（[開発環境・品質編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/03_Mavenでビルドする.md)）。
