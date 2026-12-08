@@ -91,12 +91,10 @@
 
 1. Database ツールウィンドウで、**更新**ボタンを押す
 2. `grades_db → public → テーブル` を開く
-3. `students` を**ダブルクリック**すると、データが表で表示される
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-06-table-tree.png -->
-> 📷 **スクショ指定：`ij-03-06-table-tree.png`**
-> - 画面：Database ツールウィンドウでテーブル一覧を開いた状態
-> - 強調：① 更新　② grades_db → public → テーブル
+![Database ツールウィンドウ画面](../docs/images/intellij/ij-03-06-table-tree.png)
+
+3. `students` を**ダブルクリック**すると、データが表で表示される
 
 <!-- 📷 SS: ../docs/images/intellij/ij-03-07-table-data.png -->
 > 📷 **スクショ指定：`ij-03-07-table-data.png`**
