@@ -22,6 +22,9 @@
 > **CUI でいうと**：`psql -U postgres`
 
 1. 右側の **Database** を開き、**＋ → データソース → PostgreSQL** を選ぶ
+
+![Database ツールウィンドウのメニュー](../docs/images/intellij/ij-03-01-add-datasource.png)
+
 2. 次の値を入れる
 
    | 項目 | 値 |
@@ -35,16 +38,8 @@
 3. 下に **ドライバーファイルのダウンロード** が出たら、押す
 4. **接続テスト** が成功したら、**OK**
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-01-add-datasource.png -->
-> 📷 **スクショ指定：`ij-03-01-add-datasource.png`**
-> - 画面：Database ツールウィンドウの「＋ → データソース」のメニュー
-> - 強調：① ＋　② PostgreSQL
+![データソースの設定画面](../docs/images/intellij/ij-03-02-datasource-settings.png)
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-02-datasource-settings.png -->
-> 📷 **スクショ指定：`ij-03-02-datasource-settings.png`**
-> - 画面：データソースの設定画面（接続テストが成功した状態）
-> - 強調：① ホスト・ポート・ユーザー・データベース　② 接続テスト
-> - 撮影前の準備：パスワードは伏せ字のまま撮る
 
 ## 2. `grades_db` を作る
 
@@ -58,12 +53,9 @@
    CREATE DATABASE grades_db;
    ```
 
-3. データソースの**プロパティ**を開き（右クリック → プロパティ）、**データベース**を `grades_db` に変えて、**OK**
+![クエリコンソール画面](../docs/images/intellij/ij-03-03-create-database.png)
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-03-create-database.png -->
-> 📷 **スクショ指定：`ij-03-03-create-database.png`**
-> - 画面：クエリコンソールで CREATE DATABASE を実行したあと
-> - 強調：① SQL　② 実行ボタン　③ 成功のメッセージ
+3. データソースの**プロパティ**を開き（右クリック → プロパティ）、**データベース**を `grades_db` に変えて、**OK**
 
 `already exists` と出た場合は、すでに作ってあります。手順 3 に進んでください。
 
@@ -84,18 +76,14 @@
 > `01_schema.sql` は、学習用に**テーブルを先に全部消してから作り直します**。大事なデータが入っている `grades_db` には流さないでください。やり直したいときは、`01_schema.sql` → `02_seed.sql` の順に流し直します。
 
 1. 左のファイル一覧で `01_schema.sql` を右クリック → **実行**
+
+![01_schema.sql を右クリックして実行を選ぶところ](../docs/images/intellij/ij-03-04-run-sql-file.png)
+
 2. 実行先を聞かれたら、手順 1・2 で作ったデータソースの **`grades_db` の `public`** を選んで実行する
+
+![SQL の実行先を選ぶ画面](../docs/images/intellij/ij-03-05-sql-targe.png)
+
 3. 同じように、`02_seed.sql` を実行する（**順番を守る**）
-
-<!-- 📷 SS: ../docs/images/intellij/ij-03-04-run-sql-file.png -->
-> 📷 **スクショ指定：`ij-03-04-run-sql-file.png`**
-> - 画面：01_schema.sql を右クリックして実行を選ぶところ
-> - 強調：① ファイル　② 実行
-
-<!-- 📷 SS: ../docs/images/intellij/ij-03-05-sql-target.png -->
-> 📷 **スクショ指定：`ij-03-05-sql-target.png`**
-> - 画面：SQL の実行先（データソースとスキーマ）を選ぶ画面
-> - 強調：① grades_db の public　② 実行ボタン
 
 > [!NOTE]
 > CUI編の README にある、Windows の `PGCLIENTENCODING`（文字化け）の対処は、IDE から実行する場合は不要です。ファイルのエンコーディングが UTF-8 であることだけ確認してください。
@@ -104,18 +92,12 @@
 
 1. Database ツールウィンドウで、**更新**ボタンを押す
 2. `grades_db → public → テーブル` を開く
+
+![Database ツールウィンドウ画面](../docs/images/intellij/ij-03-06-table-tree.png)
+
 3. `students` を**ダブルクリック**すると、データが表で表示される
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-06-table-tree.png -->
-> 📷 **スクショ指定：`ij-03-06-table-tree.png`**
-> - 画面：Database ツールウィンドウでテーブル一覧を開いた状態
-> - 強調：① 更新　② grades_db → public → テーブル
-
-<!-- 📷 SS: ../docs/images/intellij/ij-03-07-table-data.png -->
-> 📷 **スクショ指定：`ij-03-07-table-data.png`**
-> - 画面：students テーブルのデータを表示した画面
-> - 強調：① テーブル名　② データの表
-> - 撮影前の準備：02_seed.sql を実行したあと
+![students テーブル画面](../docs/images/intellij/ij-03-07-table-data.png)
 
 テーブルの一覧が出ないときは、データソースのプロパティの**スキーマ**タブで、`grades_db` の `public` にチェックを入れます。
 
