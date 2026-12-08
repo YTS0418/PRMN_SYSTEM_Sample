@@ -96,11 +96,7 @@
 
 3. `students` を**ダブルクリック**すると、データが表で表示される
 
-<!-- 📷 SS: ../docs/images/intellij/ij-03-07-table-data.png -->
-> 📷 **スクショ指定：`ij-03-07-table-data.png`**
-> - 画面：students テーブルのデータを表示した画面
-> - 強調：① テーブル名　② データの表
-> - 撮影前の準備：02_seed.sql を実行したあと
+![students テーブル画面](../docs/images/intellij/ij-03-07-table-data.png)
 
 テーブルの一覧が出ないときは、データソースのプロパティの**スキーマ**タブで、`grades_db` の `public` にチェックを入れます。
 
