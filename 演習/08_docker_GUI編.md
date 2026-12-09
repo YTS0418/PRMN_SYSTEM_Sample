@@ -39,6 +39,7 @@
 
 1. 右側の **Database** を開き、**＋ → データソース → PostgreSQL** を選ぶ
 2. 下の表の値を入れる
+   ![Docker の DB に接続する設定画面](../docs/images/intellij/ij-08-01-docker-datasource.png)
 3. **ドライバーファイルのダウンロード** が出たら押し、**接続テスト** が成功したら **OK**
 4. `grades_db → public → テーブル` を開き、テーブルがあることを確認する
 
@@ -49,12 +50,6 @@
 | ユーザー | `postgres` |
 | パスワード | `.env` の `POSTGRES_PASSWORD` |
 | データベース | `grades_db` |
-
-<!-- 📷 SS: ../docs/images/intellij/ij-08-01-docker-datasource.png -->
-> 📷 **スクショ指定：`ij-08-01-docker-datasource.png`**
-> - 画面：Docker の DB に接続する設定画面
-> - 強調：① ポート　② データベース grades_db
-> - 撮影前の準備：パスワードは伏せ字のまま撮る
 
 サブスクリプションがない人は、Compose の pgAdmin（`docker compose up -d` で起動。<http://localhost:5050>）を使います。
 
