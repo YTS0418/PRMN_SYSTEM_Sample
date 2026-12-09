@@ -1,5 +1,14 @@
-### GET request to example server
-GET https://examples.http-client.intellij.net/get
-    ?generated-in=IntelliJ IDEA
+### 成績一覧を取得する
+GET http://localhost:8080/students/1/transcript
 
-###
+### 学生を登録する
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"name": "Mika", "departmentId": 3, "enrolledYear": 2025}
+
+### 成績を登録する
+PUT http://localhost:8080/students/1/enrollments
+Content-Type: application/json
+
+{"courseId": 1, "academicYear": 2025, "score": 90}
