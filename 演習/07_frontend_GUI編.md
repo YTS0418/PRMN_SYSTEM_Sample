@@ -23,16 +23,12 @@ Vaadin で作った画面（[frontend/README.md](../frontend/README.md)）を動
 6. Database ツールウィンドウで**更新**を押し、`grades_db → public → テーブル` に 5 つのテーブルと **`users`**（合わせて 6 つ）があることを確認する
 7. `users` をダブルクリックして、`teacher01` などのユーザーがあることを確認する。パスワードは、**ハッシュ化した値**で保存されています
 
+![users テーブルのデータ](../docs/images/intellij/ij-07-01-users-table.png)
+
 > [!WARNING]
 > `01_schema.sql` は、テーブルを**消してから作り直します**。前の演習で登録したデータは消えます。
 
 サブスクリプションがない人は、[pgAdmin で行う場合](03_データベースを用意する_GUI編.md#pgadmin-で行う場合)の手順で、`frontend/db/` の 2 つのファイルを順に実行します。
-
-<!-- 📷 SS: ../docs/images/intellij/ij-07-01-users-table.png -->
-> 📷 **スクショ指定：`ij-07-01-users-table.png`**
-> - 画面：users テーブルのデータ
-> - 強調：① パスワードの列（ハッシュ値）
-> - 撮影前の準備：frontend/db の SQL を実行したあと
 
 ## 2. 開いて実行する
 
@@ -44,6 +40,8 @@ Vaadin で作った画面（[frontend/README.md](../frontend/README.md)）を動
 3. `src/main/java/grades/成績管理アプリ.java` の ▶ を押す
 4. 実行構成に `DB_PASSWORD` を設定して（[演習 04](04_パスワードの渡し方_GUI編.md)）、もう一度実行する
 5. `Started 成績管理アプリ` と出たら、ブラウザで <http://localhost:8080> を開く
+
+![grades-vaadin を実行して Started が出た状態](../docs/images/intellij/ij-07-02-vaadin-run.png)
 
 初回は、画面用の部品のダウンロードに時間がかかります（インターネット接続が必要です）。
 
@@ -58,11 +56,6 @@ Vaadin で作った画面（[frontend/README.md](../frontend/README.md)）を動
 3. 右下の読み込みが終わるまで待つ
 
 `pom.xml` はサンプルごとに別です。**別のサンプルを開いたら、そのサンプルの `pom.xml` で確認します。** `pom.xml` を書き換えたときは、**Maven** ツールウィンドウの**再読み込み**を押します。
-
-<!-- 📷 SS: ../docs/images/intellij/ij-07-02-vaadin-run.png -->
-> 📷 **スクショ指定：`ij-07-02-vaadin-run.png`**
-> - 画面：grades-vaadin を実行して Started が出た状態
-> - 強調：① 実行構成の名前　② ログの行
 
 ![ログイン画面](../docs/images/frontend/login.png)
 
