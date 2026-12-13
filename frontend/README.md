@@ -1,8 +1,8 @@
 # frontend — フロントエンド編（Vaadin）のサンプル
 
-[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md) ｜ [▶ 演習へ](#このフォルダを使う演習)
+[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/00_はじめに.md) ｜ [▶ 演習へ](#このフォルダを使う演習)
 
-資料：[フロントエンド編（Vaadin）](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md)。成績管理システムの画面を、**Vaadin 25（LTS）**で作った例です。ログイン（DB 認証・ロール）と、権限のテストを含みます。動かし方は、[演習](#このフォルダを使う演習)にあります。
+資料：[フロントエンド編（Vaadin）](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/00_はじめに.md)。成績管理システムの画面を、**Vaadin 25（LTS）**で作った例です。ログイン（DB 認証・ロール）と、権限のテストを含みます。動かし方は、[演習](#このフォルダを使う演習)にあります。
 
 > [!NOTE]
 > コード・層の呼び名・日本語の名前の決まりは、[ルートの README](../README.md#コードの書き方の決まり) にあります。
@@ -14,14 +14,14 @@
 | <img src="../docs/images/frontend/login.png" alt="ログイン画面。ユーザー名、パスワード、ログインのボタン" width="260"> | <img src="../docs/images/frontend/students.png" alt="教員の学生一覧の画面。学生番号、氏名、所属学科、入学年度の表" width="260"> | <img src="../docs/images/frontend/transcript.png" alt="成績一覧の画面。科目ごとの点数と合否、履修中の行、平均点" width="260"> |
 
 > [!NOTE]
-> 画像の赤枠と番号は、[フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md)の説明に使っている印です（資料と同じ画像を使っています）。
+> 画像の赤枠と番号は、[フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/00_はじめに.md)の説明に使っている印です（資料と同じ画像を使っています）。
 
 ## 構成
 
 | フォルダ | 内容 | 対応する資料 |
 |---|---|---|
-| [`db/`](db/) | テーブル定義とサンプルデータ。**`users` テーブル**（ログイン用）を含む | [データベース編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/00_はじめに.md)、フロントエンド編 [11 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/11_DB認証とロール.md) |
-| [`grades-vaadin/`](grades-vaadin/) | Vaadin（Spring Boot）のアプリ | [フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md) |
+| [`db/`](db/) | テーブル定義とサンプルデータ。**`users` テーブル**（ログイン用）を含む | [データベース編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/06_データベース/00_はじめに.md)、フロントエンド編 [11 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/11_DB認証とロール.md) |
+| [`grades-vaadin/`](grades-vaadin/) | Vaadin（Spring Boot）のアプリ | [フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/00_はじめに.md) |
 
 <img src="../docs/images/frontend/dia-11-01-users-er.svg" alt="users テーブル（ログイン用）と、学生・履修のテーブルの関係を表す図" width="540">
 
@@ -40,35 +40,35 @@
 |---|---|
 | <img src="../docs/images/frontend/register.png" alt="学生の登録画面。氏名、学科、入学年度を入力する" width="330"> | <img src="../docs/images/frontend/enrollment-error.png" alt="成績の登録画面。点数に 150 を入れると、点数は 0〜100 にしてください、という通知が出る" width="330"> |
 
-共通の外枠（メニュー、上のバー）は `メインレイアウト` です（[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/04_レイアウト.md)）。ビューとルーティングは [03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/03_ビューとルーティング.md)、ログインは [10 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/10_ログインの基本.md)・[11 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/11_DB認証とロール.md)にあります。
+共通の外枠（メニュー、上のバー）は `メインレイアウト` です（[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/04_レイアウト.md)）。ビューとルーティングは [03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/03_ビューとルーティング.md)、ログインは [10 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/10_ログインの基本.md)・[11 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/11_DB認証とロール.md)にあります。
 
 資料の画像を撮るための**見本の画面**もあります（教員だけ。メニューには出しません）。資料のコードを、そのまま動かした画面で、見本の `// snippet: 名前` 〜 `// end snippet` の間が、資料に載せているコードと同じものです（Lecture の `check_snippets.py` で、一致を確かめます）。
 
 | URL | 内容（フロントエンド編の章） |
 |---|---|
-| `/demo/layout` | レイアウト、余白、配置、FormLayout、Tabs、Details（[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/04_レイアウト.md)） |
-| `/demo/input` | TextField の各状態、TextArea、EmailField、NumberField、Checkbox、Select、ComboBox、RadioButtonGroup、CheckboxGroup など（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/05_基本コンポーネント.md)） |
-| `/demo/button` | ボタンの種類（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/05_基本コンポーネント.md)） |
-| `/demo/display` | 見出し、段落、アイコン、Avatar、ProgressBar（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/05_基本コンポーネント.md)） |
-| `/demo/feedback` | Notification の種類、ConfirmDialog、Dialog、ユースケースの例外の表示（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/05_基本コンポーネント.md)・[09](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/09_4層とつなぐ.md) 章） |
-| `/demo/navigation` | RouterLink、SideNav（[03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/03_ビューとルーティング.md)） |
-| `/demo/events` | 値の変更のイベント（[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/06_イベントと画面の仕組み.md)） |
-| `/demo/grid` | Grid の列、並べ替え、部品の列、選択（[07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/07_Gridで一覧を表示する.md)） |
-| `/demo/form` | Binder の入力チェックの表示（[08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/08_フォームとBinder.md)） |
-| `/demo/login` | LoginForm の文言とエラー（[10 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/10_ログインの基本.md)） |
-| `/demo/security` | 入力された文字の表示：Span と Html の違い（[12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/12_Webアプリの脅威と対策.md)） |
-| `/demo/theme` | CSS のクラス名、変数の上書き、ダークモード（[13 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/13_テーマとスタイル.md)） |
-| `/demo/advanced` | Upload、Signals（[A4](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/A4_発展的な機能.md)） |
+| `/demo/layout` | レイアウト、余白、配置、FormLayout、Tabs、Details（[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/04_レイアウト.md)） |
+| `/demo/input` | TextField の各状態、TextArea、EmailField、NumberField、Checkbox、Select、ComboBox、RadioButtonGroup、CheckboxGroup など（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/05_基本コンポーネント.md)） |
+| `/demo/button` | ボタンの種類（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/05_基本コンポーネント.md)） |
+| `/demo/display` | 見出し、段落、アイコン、Avatar、ProgressBar（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/05_基本コンポーネント.md)） |
+| `/demo/feedback` | Notification の種類、ConfirmDialog、Dialog、ユースケースの例外の表示（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/05_基本コンポーネント.md)・[09](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/09_4層とつなぐ.md) 章） |
+| `/demo/navigation` | RouterLink、SideNav（[03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/03_ビューとルーティング.md)） |
+| `/demo/events` | 値の変更のイベント（[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/06_イベントと画面の仕組み.md)） |
+| `/demo/grid` | Grid の列、並べ替え、部品の列、選択（[07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/07_Gridで一覧を表示する.md)） |
+| `/demo/form` | Binder の入力チェックの表示（[08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/08_フォームとBinder.md)） |
+| `/demo/login` | LoginForm の文言とエラー（[10 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/10_ログインの基本.md)） |
+| `/demo/security` | 入力された文字の表示：Span と Html の違い（[12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/12_Webアプリの脅威と対策.md)） |
+| `/demo/theme` | CSS のクラス名、変数の上書き、ダークモード（[13 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/13_テーマとスタイル.md)） |
+| `/demo/advanced` | Upload、Signals（[A4](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/A4_発展的な機能.md)） |
 
 ### 層との対応（`grades-vaadin/src/main/java/grades/`）
 
-4 層の考え方は、[4層編 02 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/02_4層の役割.md)と、[フロントエンド編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/09_4層とつなぐ.md)にあります。
+4 層の考え方は、[4層編 02 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/04_4層アーキテクチャ/02_4層の役割.md)と、[フロントエンド編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/09_4層とつなぐ.md)にあります。
 
 | 層 | パッケージ | 内容 |
 |---|---|---|
 | Presentation | `presentation` | ビュー、レイアウト、`セキュリティ設定`、入力フォーム（Binder 用） |
 | Application | `usecase` | ユースケース（`@PreAuthorize` で権限を確認）、`ログインユーザー`、`成績の権限` |
-| Domain | `domain` | 業務のルール（4層編の `step3-spring` と同じ。学科を足している。[フロントエンド編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/09_4層とつなぐ.md)） |
+| Domain | `domain` | 業務のルール（4層編の `step3-spring` と同じ。学科を足している。[フロントエンド編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/09_4層とつなぐ.md)） |
 | Infrastructure | `dataaccess.jdbc` | JdbcClient のリポジトリ、`DBユーザー実装`（`users` を読む） |
 
 ## ログインできるユーザー（開発・講義用の仮のもの）
@@ -84,7 +84,7 @@
 <img src="../docs/images/frontend/dia-10-01-login-flow.svg" alt="ログインの流れ。ブラウザがユーザー名とパスワードを送り、サーバーが users テーブルのハッシュと照合して、ロールを決める" width="640">
 
 > [!CAUTION]
-> これは、学習用の**仮のユーザーとパスワード**です。公開するアプリには、絶対に持ち込まないでください（[フロントエンド編 A2](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/A2_本番ビルドとデプロイ.md)）。
+> これは、学習用の**仮のユーザーとパスワード**です。公開するアプリには、絶対に持ち込まないでください（[フロントエンド編 A2](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/A2_本番ビルドとデプロイ.md)）。
 
 ## 確かめてみよう（権限）
 
@@ -92,10 +92,10 @@
 > まず `teacher01` でログインして、学生一覧を見てから、ログアウトして `student01` でログインし直してみましょう。**同じアドレスでも、見られる画面が変わる**ことが分かります。
 
 - `teacher01` で、学生一覧 → 行を選ぶと、成績一覧が見られる
-- `student01` でログインして、アドレスを `/students/2/transcript` に変えても、「**この成績は表示できません**」と出る（**ユースケースが拒否**する。[フロントエンド編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/12_Webアプリの脅威と対策.md)）
+- `student01` でログインして、アドレスを `/students/2/transcript` に変えても、「**この成績は表示できません**」と出る（**ユースケースが拒否**する。[フロントエンド編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/12_Webアプリの脅威と対策.md)）
 - `student01` で `/students/register` を開くと、**アクセスできない**（ビューの注釈が拒否する）
 - 学生を登録するときの入学年度を、1999 にすると、画面の入力チェックが、エラーを表示する
-- 成績の登録で、点数に `150` を入れると、**Domain の検査**（`履修`）が、「点数は0〜100にしてください」を通知に出す。この画面は、点数の範囲を、画面では制限していない（業務のルールの本体は Domain。フロントエンド編 [08](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/08_フォームとBinder.md)・[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/09_4層とつなぐ.md)）
+- 成績の登録で、点数に `150` を入れると、**Domain の検査**（`履修`）が、「点数は0〜100にしてください」を通知に出す。この画面は、点数の範囲を、画面では制限していない（業務のルールの本体は Domain。フロントエンド編 [08](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/08_フォームとBinder.md)・[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/09_4層とつなぐ.md)）
 - 間違ったパスワードでは、「ユーザー名またはパスワードが違います」と出る（どちらが違うかは、教えない）
 
 | 権限のない画面を開いたとき | ログインに失敗したとき |
@@ -111,10 +111,10 @@
 | `spring-boot-starter-security` | ログイン・ロール |
 | `dev` profile（`vaadin-dev`） | **開発モードで必要**。`-Pproduction` を付けると、無効になる |
 | `production` profile | 画面用のファイルを最適化する（`build-frontend`） |
-| `@StyleSheet(Lumo.STYLESHEET)`（起動クラス） | テーマの指定。**指定しないと、`Notification` の種類などの色が反映されない**（[フロントエンド編 13 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/13_テーマとスタイル.md)） |
+| `@StyleSheet(Lumo.STYLESHEET)`（起動クラス） | テーマの指定。**指定しないと、`Notification` の種類などの色が反映されない**（[フロントエンド編 13 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/13_テーマとスタイル.md)） |
 
 > [!WARNING]
-> **このサンプルには、パスワードの再設定、ログイン失敗の回数制限、二要素認証がありません。** 学習用です。公開する場合は、[フロントエンド編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/12_Webアプリの脅威と対策.md)のチェックリストと、[A3](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/A3_発展的な認証.md)を確認してください。
+> **このサンプルには、パスワードの再設定、ログイン失敗の回数制限、二要素認証がありません。** 学習用です。公開する場合は、[フロントエンド編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/12_Webアプリの脅威と対策.md)のチェックリストと、[A3](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/A3_発展的な認証.md)を確認してください。
 
 ## このフォルダを使う演習
 
@@ -128,4 +128,4 @@
 
 ---
 
-[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/フロントエンド/00_はじめに.md)
+[🏠 サンプルの目次](../README.md#目次) ｜ [📖 対応する資料：フロントエンド編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/07_フロントエンド/00_はじめに.md)

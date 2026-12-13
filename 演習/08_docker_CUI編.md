@@ -17,7 +17,7 @@
 
 ## clone して自分の環境で動かす
 
-GitHub にあるこのリポジトリを、自分のパソコンに**clone**（丸ごとコピー）して動かします。必要なのは Git と Docker Desktop です（Git の準備は[Git 編 00 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Git/00_Git導入・初期設定.md)）。
+GitHub にあるこのリポジトリを、自分のパソコンに**clone**（丸ごとコピー）して動かします。必要なのは Git と Docker Desktop です（Git の準備は[Git 編 00 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/01_Git/00_Git導入・初期設定.md)）。
 
 1. Docker Desktop を起動して、**Engine running** になるまで待つ
 2. ターミナルで、作業用のフォルダに移動して clone する（[演習 01](01_準備_CUI編.md) で clone 済みなら、clone はせず、リポジトリのルートで `cd docker` だけを実行する）
@@ -54,7 +54,7 @@ Windows と macOS で書き方が違うのは、次の点です。
 
 | 必要なもの | 備考 |
 |---|---|
-| Docker Desktop（または Docker Engine と Compose） | [Docker 編 02 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/02_Docker導入.md)。`docker compose version` で確認する |
+| Docker Desktop（または Docker Engine と Compose） | [Docker 編 02 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/02_Docker導入.md)。`docker compose version` で確認する |
 | インターネット接続 | イメージの取得と、ビルド中のライブラリのダウンロード |
 
 JDK と Maven は、**要りません**（ビルドもコンテナの中で行います）。
@@ -63,7 +63,7 @@ JDK と Maven は、**要りません**（ビルドもコンテナの中で行�
 
 ### パスワードを決める
 
-`.env.example` をコピーして `.env` を作り、パスワードを入れます（コマンドは[上の手順 3](#clone-して自分の環境で動かす)）。`.env` は Git に載りません（ルートの `.gitignore`。何を Git に入れて、何を入れないかは、[Docker 編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/07_チーム開発での使い方.md)）。
+`.env.example` をコピーして `.env` を作り、パスワードを入れます（コマンドは[上の手順 3](#clone-して自分の環境で動かす)）。`.env` は Git に載りません（ルートの `.gitignore`。何を Git に入れて、何を入れないかは、[Docker 編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/07_チーム開発での使い方.md)）。
 
 | 変数 | 内容 |
 |---|---|
@@ -72,7 +72,7 @@ JDK と Maven は、**要りません**（ビルドもコンテナの中で行�
 | `DB_PORT` | パソコン側の DB のポート番号。空なら `5432`。5432 が使用中なら `5433` など（[よくあるミス](#よくあるミス)） |
 
 > [!CAUTION]
-> パスワードは、自分で決めた、推測されにくいものにします。**`.env.example` に、実際の値を書かないでください**。ポートは、すべて `127.0.0.1`（このパソコンだけ）に公開しています。外に公開しないでください（公開するときの考え方は、[Docker 編 08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/08_本番デプロイの考え方.md)）。
+> パスワードは、自分で決めた、推測されにくいものにします。**`.env.example` に、実際の値を書かないでください**。ポートは、すべて `127.0.0.1`（このパソコンだけ）に公開しています。外に公開しないでください（公開するときの考え方は、[Docker 編 08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/08_本番デプロイの考え方.md)）。
 
 ## 1. DB と pgAdmin だけ動かす
 
@@ -86,13 +86,13 @@ docker compose ps             # db が healthy になるまで待つ
 | psql など（このパソコンから） | `localhost:5432`（`DB_PORT` を変えたときは、その番号）、データベース `grades_db`、ユーザー `postgres` |
 | pgAdmin（ブラウザ） | <http://localhost:5050>（メールアドレス `admin@example.com`、パスワードは `PGADMIN_PASSWORD`） |
 
-pgAdmin でサーバーを登録するとき、Host name/address は **`db`** にします（`localhost` ではありません。[Docker 編 04 章 5 節](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/04_Docker_Compose入門.md)）。
+pgAdmin でサーバーを登録するとき、Host name/address は **`db`** にします（`localhost` ではありません。[Docker 編 04 章 5 節](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/04_Docker_Compose入門.md)）。
 
 アプリを IDE で動かすなら、これだけで足ります（接続先は `localhost:5432` のまま。`DB_PORT` を変えたときは、環境変数 `SPRING_DATASOURCE_URL` に `jdbc:postgresql://localhost:5433/grades_db` のように設定します。環境変数 `DB_PASSWORD` に、`POSTGRES_PASSWORD` と同じ値を設定します）。
 
 ## 2. アプリも Compose で動かす
 
-アプリと DB をつなぐ仕組み（ネットワークと、起動の順序）は、[Docker 編 06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/06_アプリとDBをComposeで動かす.md)にあります。
+アプリと DB をつなぐ仕組み（ネットワークと、起動の順序）は、[Docker 編 06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/06_アプリとDBをComposeで動かす.md)にあります。
 
 ### step3-spring（Web API）
 
@@ -126,7 +126,7 @@ docker compose -f compose.yaml -f compose.vaadin.yaml up -d --build
 
 資料の章を読んだあとに、手を動かして確かめます。すべて `docker/` フォルダで、上の手順で `.env` を作ってから行います。`curl` は、PowerShell では `curl.exe` にしてください。
 
-### Docker 演習 1：コンテナの中の psql を使う（[03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/03_Dockerの基本操作.md)）
+### Docker 演習 1：コンテナの中の psql を使う（[03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/03_Dockerの基本操作.md)）
 
 ```bash
 docker compose up -d
@@ -143,7 +143,7 @@ SELECT * FROM students;
 
 確かめること：5 つの表と、6 人の学生が表示される。
 
-### Docker 演習 2：データが残る・消える（[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/04_Docker_Compose入門.md)）
+### Docker 演習 2：データが残る・消える（[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/04_Docker_Compose入門.md)）
 
 ```bash
 docker compose exec db psql -U postgres -d grades_db -c "INSERT INTO departments (name) VALUES ('test');"
@@ -154,7 +154,7 @@ docker compose exec db psql -U postgres -d grades_db -c "SELECT * FROM departmen
 
 確かめること：`down` してもコンテナが消えるだけなので、`test` の行が残っている。次に `docker compose down -v` と `docker compose up -d` を実行して、もう一度 `SELECT` すると、`test` が消えて最初の 3 行に戻る（起動直後につながらないときは、`docker compose ps` で `healthy` を待つ）。
 
-### Docker 演習 3：イメージを作る（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/05_Dockerfileとイメージ作成.md)）
+### Docker 演習 3：イメージを作る（[05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/05_Dockerfileとイメージ作成.md)）
 
 ```bash
 docker build -t grades-app:1.0 ../architecture/step3-spring
@@ -163,7 +163,7 @@ docker images grades-app
 
 確かめること：`grades-app` のイメージが一覧に出る。もう一度 `docker build` すると、`CACHED` が表示されて、すぐ終わる。
 
-### Docker 演習 4：アプリと DB をつなぐ（[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/06_アプリとDBをComposeで動かす.md)）
+### Docker 演習 4：アプリと DB をつなぐ（[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/06_アプリとDBをComposeで動かす.md)）
 
 ```bash
 docker compose -f compose.yaml -f compose.app.yaml up -d --build
@@ -184,7 +184,7 @@ curl http://localhost:8080/students/1/transcript
 docker compose -f compose.yaml -f compose.app.yaml down
 ```
 
-### Docker 演習 5：DB だけ Compose、アプリは IDE（[07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/07_チーム開発での使い方.md)）
+### Docker 演習 5：DB だけ Compose、アプリは IDE（[07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/07_チーム開発での使い方.md)）
 
 JDK 25 がある人向けです。アプリのコンテナが動いている場合は、先に `down` します。DB だけを起動し、アプリはパソコンで動かします。
 
@@ -199,7 +199,7 @@ IDE で動かす場合は、[GUI編](08_docker_GUI編.md#3-アプリを-ide-で�
 
 確かめること：別のターミナルで `curl http://localhost:8080/students/1/transcript` を実行して、成績が返る。
 
-### Docker 演習 6：Compose の secrets で渡す（[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）
+### Docker 演習 6：Compose の secrets で渡す（[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/09_秘密情報の渡し方.md)）
 
 ほかの演習のコンテナは、先に `down` します（8080 番ポートを使うため）。`secrets/` は Git に載りません。
 
@@ -215,7 +215,7 @@ curl http://localhost:8080/students/1/transcript
 > [!NOTE]
 > Docker 演習 6・7 のコマンドは、macOS・Linux・Git Bash の書き方です。
 
-### Docker 演習 7：Docker Swarm の secrets で渡す（[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）
+### Docker 演習 7：Docker Swarm の secrets で渡す（[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/09_秘密情報の渡し方.md)）
 
 > [!WARNING]
 > Swarm で公開した 8080 番は、**同じネットワークのほかのパソコンからも接続できます**。信頼できるネットワークで試し、終わったらすぐ片付けてください。
@@ -249,7 +249,7 @@ flowchart LR
     Z -->|"up -d"| S
 ```
 
-コマンドの意味は、[Docker 編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/03_Dockerの基本操作.md)と[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/04_Docker_Compose入門.md)にあります。
+コマンドの意味は、[Docker 編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/03_Dockerの基本操作.md)と[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/04_Docker_Compose入門.md)にあります。
 
 | やりたいこと | コマンド |
 |---|---|
@@ -267,7 +267,7 @@ flowchart LR
 
 ## よくあるミス
 
-資料にも、[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/04_Docker_Compose入門.md)・[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/06_アプリとDBをComposeで動かす.md)に、つまずきやすい点があります。
+資料にも、[04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/04_Docker_Compose入門.md)・[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/06_アプリとDBをComposeで動かす.md)に、つまずきやすい点があります。
 
 | ミス | 原因・対処 |
 |---|---|

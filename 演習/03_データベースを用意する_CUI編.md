@@ -32,7 +32,7 @@ PostgreSQL にデータベース `grades_db` を作り、テーブルとサン�
 cd database          # 演習 06 は cd architecture、演習 07 は cd frontend
 ```
 
-続けて、次の 3 行を実行します。テーブルの作り方と SQL の基本は、[データベース編 08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/08_SQL_DDL.md)・[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/09_SQL_基本操作.md)にあります。
+続けて、次の 3 行を実行します。テーブルの作り方と SQL の基本は、[データベース編 08 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/06_データベース/08_SQL_DDL.md)・[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/06_データベース/09_SQL_基本操作.md)にあります。
 
 ```bash
 psql -U postgres -c "CREATE DATABASE grades_db"

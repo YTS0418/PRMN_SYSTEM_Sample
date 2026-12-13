@@ -172,7 +172,7 @@ URL の `1` は学生の ID、本文は「科目 1 の 2025 年度の点数は 8
 ![テストの実行結果](../docs/images/intellij/ij-06-04-run-tests.png)
 
 > [!IMPORTANT]
-> ▶ での実行は IDE 自身の仕組みを使います。CI と同じ方法で確かめるときは、Maven ツールウィンドウの **Lifecycle → test** を使います（[開発環境・品質編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/03_Mavenでビルドする.md)）。
+> ▶ での実行は IDE 自身の仕組みを使います。CI と同じ方法で確かめるときは、Maven ツールウィンドウの **Lifecycle → test** を使います（[開発環境・品質編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/08_開発環境・品質/03_Mavenでビルドする.md)）。
 
 ## 困ったとき
 
