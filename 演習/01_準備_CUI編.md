@@ -15,8 +15,8 @@
 
 | 必要なもの | 使うフォルダ | 備考 |
 |---|---|---|
-| JDK 25 | すべて | `java -version` で確認する（[Java 入門 01 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/付録/Java入門/01_Javaとは・環境構築.md)） |
-| PostgreSQL | `database/`、`architecture/step3-spring/`、`frontend/` | [データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/07_PostgreSQL環境構築.md) |
+| JDK 25 | すべて | `java -version` で確認する（[Java 入門 01 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/02_Java入門/01_Javaとは・環境構築.md)） |
+| PostgreSQL | `database/`、`architecture/step3-spring/`、`frontend/` | [データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/06_データベース/07_PostgreSQL環境構築.md) |
 | Maven | `database/step2-jdbc/` | `step3-spring` は同梱の `mvnw` を使うので不要。IDE（IntelliJ IDEA など）で開いてもよい |
 
 ## 1. クローンする

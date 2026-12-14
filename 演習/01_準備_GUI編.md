@@ -9,17 +9,14 @@
 |---|---|---|
 | リポジトリ全体 | Git 00 章、Java 入門 01 章 | なし |
 
-> [!IMPORTANT]
-> GUI編はベータ版です。IntelliJ IDEA の**画面の操作とメニュー名は、実機で未確認**です。スクリーンショットも撮影前の箇所があります。画面が説明と違う場合は、違う箇所をメモして共有してください。
-
 ## 必要なもの
 
 | 必要なもの | 備考 |
 |---|---|
-| Git | [Git 00 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Git/00_Git導入・初期設定.md) |
+| Git | [Git 00 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/01_Git/00_Git導入・初期設定.md) |
 | IntelliJ IDEA | 2025.3 以降を想定。New UI、日本語表示で説明します |
 | JDK 25 | この演習で、IDE からダウンロードすることもできます |
-| PostgreSQL | [データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/07_PostgreSQL環境構築.md)（演習 08 の Docker を使う手順では不要） |
+| PostgreSQL | [データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/06_データベース/07_PostgreSQL環境構築.md)（演習 08 の Docker を使う手順では不要） |
 
 GitHub のサンプルを自分のパソコンにコピー（**クローン**）して、IntelliJ IDEA で実行できる状態にします。
 

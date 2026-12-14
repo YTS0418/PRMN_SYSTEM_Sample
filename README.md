@@ -34,7 +34,7 @@
 
 - 各演習で使うフォルダと、先に読む資料は、それぞれのページの冒頭にあります。
 - CUI編と GUI編の違いや、GUI編の注意は、[演習の目次](演習/README.md)にあります。
-- 読み物：[ユースケース記述](upstream/ユースケース記述.md)（[上流工程](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/上流工程/00_はじめに.md)の資料に対応）
+- 読み物：[ユースケース記述](upstream/ユースケース記述.md)（[上流工程](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/03_上流工程/00_はじめに.md)の資料に対応）
 
 > [!NOTE]
 > コードは資料ごとのフォルダ（[`database/`](database/)、[`architecture/`](architecture/)、[`frontend/`](frontend/)、[`docker/`](docker/)）にあり、各フォルダの `README.md` でコードを説明しています。`docker/` を除き、フォルダどうしは**実行時には依存しません**（Java のコードや SQL は、フォルダごとにコピーを持っています）。コピーがずれていないかは、[`tools/check-db-copies.sh`](tools/check-db-copies.sh) で確認できます。
@@ -46,7 +46,7 @@
 | `architecture/step3-spring/` | `./mvnw test`（Docker Desktop が必要） | 単体テストと、PostgreSQL を使う結合テスト。実行方法：[CUI](演習/06_step3-spring_CUI編.md) / [GUI](演習/06_step3-spring_GUI編.md) |
 | `frontend/grades-vaadin/` | `./mvnw test` | 権限のテスト。実行方法：[CUI](演習/07_frontend_CUI編.md) / [GUI](演習/07_frontend_GUI編.md) |
 
-push と Pull Request のたびに、GitHub Actions が、この 2 つのテストを実行します（[`.github/workflows/test.yml`](.github/workflows/test.yml)）。解説は、[開発環境・品質編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/00_はじめに.md)にあります。エディタの基本の設定は、[`.editorconfig`](.editorconfig) にまとめています。
+push と Pull Request のたびに、GitHub Actions が、この 2 つのテストを実行します（[`.github/workflows/test.yml`](.github/workflows/test.yml)）。解説は、[開発環境・品質編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/08_開発環境・品質/00_はじめに.md)にあります。エディタの基本の設定は、[`.editorconfig`](.editorconfig) にまとめています。
 
 ## コードの書き方の決まり
 
@@ -54,7 +54,7 @@ push と Pull Request のたびに、GitHub Actions が、この 2 つのテス�
 
 ### 層と資料の呼び名
 
-資料（[4層アーキテクチャ編 02 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/02_4層の役割.md)）とは、層の呼び名とパッケージ名が次のように対応します。
+資料（[4層アーキテクチャ編 02 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/04_4層アーキテクチャ/02_4層の役割.md)）とは、層の呼び名とパッケージ名が次のように対応します。
 
 <img src="docs/images/architecture/dia-00-01-layers-map.svg" alt="4 層の関係。Presentation から Application、Domain へ進み、Infrastructure は Domain のインタフェースを実装して DB につながる" width="640">
 
@@ -67,7 +67,7 @@ push と Pull Request のたびに、GitHub Actions が、この 2 つのテス�
 
 ### ユースケース 1 つ = クラス 1 つ
 
-ユースケースの考え方は、[上流工程 05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/上流工程/05_ユースケースに落とし込む.md)にあります。
+ユースケースの考え方は、[上流工程 05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/03_上流工程/05_ユースケースに落とし込む.md)にあります。
 
 `usecase` パッケージには、ユースケースの名前をそのままクラス名にしたクラスを置きます。どのクラスも、メソッドは `実行する` の 1 つだけです。
 
@@ -83,7 +83,7 @@ push と Pull Request のたびに、GitHub Actions が、この 2 つのテス�
 
 ### 日本語プログラミング
 
-業務の言葉をそのままコードの名前にする考え方（ユビキタス言語）は、[上流工程 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/上流工程/03_メンタルモデルを理解する.md)にあります。
+業務の言葉をそのままコードの名前にする考え方（ユビキタス言語）は、[上流工程 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/03_上流工程/03_メンタルモデルを理解する.md)にあります。
 
 クラス名・メソッド名・変数名は、**日本語**で書いています。ユースケース記述に出てくる言葉（学生、履修、点数、保存する など）を、そのままコードの名前にするためです。
 

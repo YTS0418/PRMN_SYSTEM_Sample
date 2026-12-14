@@ -32,7 +32,7 @@ cd ..
 
 リポジトリのルートで実行します。先に、[演習 04](04_パスワードの渡し方_CUI編.md) の `DB_PASSWORD` を設定してください。
 
-Spring Boot の考え方と、step1 から書き直す手順は、[4層編 05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/05_フレームワークとSpring.md)と[07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/07_Spring_Bootで書き直す.md)にあります。
+Spring Boot の考え方と、step1 から書き直す手順は、[4層編 05 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/04_4層アーキテクチャ/05_フレームワークとSpring.md)と[07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/04_4層アーキテクチャ/07_Spring_Bootで書き直す.md)にあります。
 
 ```bash
 cd architecture/step3-spring
@@ -135,7 +135,7 @@ Invoke-RestMethod -Method Put -Uri http://localhost:8080/students/1/enrollments 
 
 起動したアプリは、`Ctrl+C` で止めておきます。次のコマンドは、リポジトリのルートからの場合です。すでに `architecture/step3-spring` にいるときは、`cd` の行は不要です。
 
-step3-spring には、層ごとのテストがあります。書き方と考え方は、[開発環境・品質編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/00_はじめに.md)にあります。
+step3-spring には、層ごとのテストがあります。書き方と考え方は、[開発環境・品質編](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/08_開発環境・品質/00_はじめに.md)にあります。
 
 ```bash
 cd architecture/step3-spring
@@ -149,9 +149,9 @@ cd architecture/step3-spring
 
 | テストの場所（`src/test/java/grades/`） | 内容 | Docker | 対応する章 |
 |---|---|---|---|
-| `domain/` | 合格の判定、点数の範囲、平均点、学生のルール | 不要 | [04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/04_単体テストを書く.md)、[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/06_テストケースを選ぶ.md) |
-| `usecase/` | 保存先を、メモリ版や Mockito に差し替えたユースケースのテスト | 不要 | [04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/04_単体テストを書く.md) |
-| `dataaccess/jdbc/` | 本物の PostgreSQL を使う結合テスト | **必要** | [07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/07_テストの種類と結合テスト.md) |
+| `domain/` | 合格の判定、点数の範囲、平均点、学生のルール | 不要 | [04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/08_開発環境・品質/04_単体テストを書く.md)、[06 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/08_開発環境・品質/06_テストケースを選ぶ.md) |
+| `usecase/` | 保存先を、メモリ版や Mockito に差し替えたユースケースのテスト | 不要 | [04 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/08_開発環境・品質/04_単体テストを書く.md) |
+| `dataaccess/jdbc/` | 本物の PostgreSQL を使う結合テスト | **必要** | [07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/08_開発環境・品質/07_テストの種類と結合テスト.md) |
 
 Docker を使わないテストだけを実行するには、次のようにします。
 
@@ -159,7 +159,7 @@ Docker を使わないテストだけを実行するには、次のようにし�
 ./mvnw test -Dtest='*テスト,!*結合テスト'
 ```
 
-このリポジトリでは、push と Pull Request のたびに、GitHub Actions がテストを実行します（[`.github/workflows/test.yml`](../.github/workflows/test.yml)、[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/開発環境・品質/09_CIで自動チェックする.md)）。
+このリポジトリでは、push と Pull Request のたびに、GitHub Actions がテストを実行します（[`.github/workflows/test.yml`](../.github/workflows/test.yml)、[09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/08_開発環境・品質/09_CIで自動チェックする.md)）。
 
 ---
 

@@ -116,7 +116,7 @@ SELECT * FROM students;
 
 ## pgAdmin で行う場合
 
-サブスクリプションがない人は、PostgreSQL と一緒に入る pgAdmin で、同じことができます。接続の登録と画面の見方は、[データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/07_PostgreSQL環境構築.md)にあります。
+サブスクリプションがない人は、PostgreSQL と一緒に入る pgAdmin で、同じことができます。接続の登録と画面の見方は、[データベース編 07 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/06_データベース/07_PostgreSQL環境構築.md)にあります。
 
 1. pgAdmin でサーバーに接続する
 2. **Databases** を右クリック → **Create → Database** で、`grades_db` を作る

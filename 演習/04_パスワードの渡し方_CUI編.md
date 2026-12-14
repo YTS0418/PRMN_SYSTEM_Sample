@@ -21,9 +21,9 @@
 
 > パスワードを `.env` などのファイルに書く場合は、Git に入れないでください（`.gitignore` に `.env` を入れてあります）。
 
-`step3-spring` と `grades-vaadin` は、`DB_PASSWORD` の代わりに、環境変数 `DB_PASSWORD_FILE` でパスワードを書いたファイルの場所を渡すこともできます（Docker の secrets 用。[Docker 編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/Docker/09_秘密情報の渡し方.md)）。
+`step3-spring` と `grades-vaadin` は、`DB_PASSWORD` の代わりに、環境変数 `DB_PASSWORD_FILE` でパスワードを書いたファイルの場所を渡すこともできます（Docker の secrets 用。[Docker 編 09 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/09_Docker/09_秘密情報の渡し方.md)）。
 
-設定していないと、「環境変数 `DB_PASSWORD` が設定されていません」と表示して終了します。Java からデータベースへの接続のしかたは、[データベース編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/12_JavaからDBを使う_JDBC.md)にあります。
+設定していないと、「環境変数 `DB_PASSWORD` が設定されていません」と表示して終了します。Java からデータベースへの接続のしかたは、[データベース編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/06_データベース/12_JavaからDBを使う_JDBC.md)にあります。
 
 ## 接続先を変えるとき
 

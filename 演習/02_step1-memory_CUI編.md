@@ -42,7 +42,7 @@ java src/grades/Main.java
 
 <img src="../docs/images/architecture/dia-03-02-interface-before-after.svg" alt="インタフェースなしでは Application が Infrastructure を直接使い、あると、どちらも Domain の Repository インタフェースに向かう" width="500">
 
-4 層の「依存の向き」（[4層編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/03_依存の向きとインタフェース.md)）は、`import` 文を見れば確認できます（[4層編 06 章 6 節](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/06_サンプル実装の読み方.md)）。
+4 層の「依存の向き」（[4層編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/04_4層アーキテクチャ/03_依存の向きとインタフェース.md)）は、`import` 文を見れば確認できます（[4層編 06 章 6 節](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/04_4層アーキテクチャ/06_サンプル実装の読み方.md)）。
 
 ```bash
 # dataaccess を import しているのは、Main だけのはず

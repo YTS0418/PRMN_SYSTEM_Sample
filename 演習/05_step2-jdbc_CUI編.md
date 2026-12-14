@@ -30,7 +30,7 @@ cd ..
 
 リポジトリのルートで実行します。先に、[演習 04](04_パスワードの渡し方_CUI編.md) の `DB_PASSWORD` を、同じターミナルで設定してください。
 
-JdbcClient の使い方と、Repository の実装は、[データベース編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/データベース/12_JavaからDBを使う_JDBC.md)にあります。
+JdbcClient の使い方と、Repository の実装は、[データベース編 12 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/06_データベース/12_JavaからDBを使う_JDBC.md)にあります。
 
 ```bash
 cd database/step2-jdbc
@@ -65,7 +65,7 @@ mvn compile exec:java
 
 <img src="../docs/images/database/cls-12-01-jdbc-repository.svg" alt="インタフェース「学生リポジトリ」を、step1 のメモリ版と、step2 の Jdbc 版が実装する関係の図" width="640">
 
-`step2-jdbc` の `domain`・`usecase`・`presentation` は、メモリ版（4層アーキテクチャ編の `step1-memory`）と、**同じ内容**です。保存先を差し替えたのは、`dataaccess` と `Main` だけです（なぜ他の層が変わらないのかは、[4層編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/4層アーキテクチャ/03_依存の向きとインタフェース.md)で説明しています）。このリポジトリの `architecture/` と比べて、確かめられます（リポジトリのルートで実行します。`database/step2-jdbc` にいる場合は、先に `cd ../..`）。
+`step2-jdbc` の `domain`・`usecase`・`presentation` は、メモリ版（4層アーキテクチャ編の `step1-memory`）と、**同じ内容**です。保存先を差し替えたのは、`dataaccess` と `Main` だけです（なぜ他の層が変わらないのかは、[4層編 03 章](https://github.com/YTS0418/PRMN_SYSTEM_Lecture/blob/main/04_4層アーキテクチャ/03_依存の向きとインタフェース.md)で説明しています）。このリポジトリの `architecture/` と比べて、確かめられます（リポジトリのルートで実行します。`database/step2-jdbc` にいる場合は、先に `cd ../..`）。
 
 ```bash
 diff -r architecture/step1-memory/src/grades/domain       database/step2-jdbc/src/grades/domain
